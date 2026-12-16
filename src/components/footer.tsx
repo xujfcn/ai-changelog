@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getAllProviders } from "@/lib/data";
 import { ProviderLogo } from "@/components/provider-logo";
+import { SiteLogo } from "@/components/site-logo";
 import { defaultLocale, getDictionary, getLocalizedPath, Locale } from "@/lib/i18n";
 import { apiText, crazyrouterLink } from "@/lib/crazyrouter";
 
@@ -13,8 +14,8 @@ export function Footer({ locale = defaultLocale }: { locale?: Locale }) {
       <div className="container mx-auto max-w-6xl px-4 py-12">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
           <div className="col-span-2 md:col-span-1">
-            <Link href={getLocalizedPath(locale)} className="text-lg font-bold">
-              📋 {t.common.siteShortName}
+            <Link href={getLocalizedPath(locale)} className="inline-flex items-center gap-2 text-lg font-bold">
+              <SiteLogo size={24} /> {t.common.siteShortName}
             </Link>
             <p className="mt-2 text-sm text-muted-foreground">
               {t.footer.tagline}
