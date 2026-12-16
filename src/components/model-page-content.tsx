@@ -12,6 +12,7 @@ import {
 import { defaultLocale, getDictionary, getLocalizedPath, Locale } from "@/lib/i18n";
 import { localizeCapability, localizeModelForDisplay } from "@/lib/localized-content";
 import { apiModel, apiSnapshot, apiText, crazyrouterLink } from "@/lib/crazyrouter";
+import { ProviderLogo } from "@/components/provider-logo";
 
 export function ModelPageContent({
   providerSlug,
@@ -76,7 +77,7 @@ export function ModelPageContent({
 
         <div className="mb-8">
           <div className="flex flex-wrap items-center gap-3 mb-2">
-            <div className="h-6 w-6 rounded-md" style={{ backgroundColor: provider.color }} />
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-white shadow-sm"><ProviderLogo provider={provider.provider} size={24} /></div>
             <h1 className="text-3xl md:text-4xl font-bold">{model.name}</h1>
             <span
               className={`inline-flex items-center rounded-full border px-3 py-1 text-sm font-semibold ${status.className}`}
@@ -129,8 +130,8 @@ export function ModelPageContent({
         </div>
 
         {model.status === "deprecated" && model.deprecationDate && (
-          <div className="mb-8 rounded-lg border border-yellow-500/30 bg-yellow-500/5 p-4">
-            <p className="text-yellow-400 font-semibold">
+          <div className="mb-8 rounded-lg border border-amber-200 bg-amber-50/70 p-4">
+            <p className="text-amber-700 font-semibold">
               ⚠️ {t.model.deprecatedNotice(formatDate(model.deprecationDate, locale))}
             </p>
             <p className="text-sm text-muted-foreground mt-1">
@@ -152,7 +153,7 @@ export function ModelPageContent({
             {t.common.getApiAccess} →
           </a>
           <Link href={getLocalizedPath(locale, "/api-models")} className="ml-4 inline-block text-sm">{access.title}</Link>
-          {api && <pre className="mt-6 overflow-x-auto text-left text-xs"><code>{`curl https://crazyrouter.com/v1/chat/completions \\\n  -H "Authorization: Bearer $CRAZYROUTER_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '{"model":"${api.model}","messages":[{"role":"user","content":"Hello"}],"max_tokens":64}'`}</code></pre>}
+          {api && <pre className="mt-6 overflow-x-auto rounded-lg border border-border bg-muted/60 p-4 text-left text-xs text-foreground"><code>{`curl https://crazyrouter.com/v1/chat/completions \\\n  -H "Authorization: Bearer $CRAZYROUTER_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '{"model":"${api.model}","messages":[{"role":"user","content":"Hello"}],"max_tokens":64}'`}</code></pre>}
         </div>
 
         <section>
@@ -163,13 +164,13 @@ export function ModelPageContent({
               .map((entry, i) => {
                 const badge = getChangeTypeBadge(entry.type, locale);
                 return (
-                  <div key={`${entry.date}-${i}`} className="relative pl-8 pb-8 last:pb-0">
-                    <div className="absolute left-3 top-0 h-full w-px bg-border" />
+                  <div key={`${entry.date}-${i}`} className="relative pl-10 pb-8 last:pb-0">
+                    <div className="absolute left-3.5 top-0 h-full w-px bg-border" />
                     <div
-                      className="absolute left-1.5 top-1.5 h-4 w-4 rounded-full border-2 border-background"
-                      style={{ backgroundColor: provider.color }}
-                    />
-                    <div className="rounded-lg border border-border/50 bg-card p-4">
+                      className="absolute left-0.5 top-1 flex h-6 w-6 items-center justify-center rounded-full border bg-white shadow-sm"
+                      style={{ borderColor: provider.color }}
+                    ><ProviderLogo provider={provider.provider} size={14} /></div>
+                    <div className="rounded-lg border border-border bg-card p-4 shadow-sm">
                       <div className="flex flex-wrap items-center gap-2 mb-1">
                         <span className="text-xs text-muted-foreground">{formatDate(entry.date, locale)}</span>
                         <span

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { getAllProviders } from "@/lib/data";
+import { ProviderLogo } from "@/components/provider-logo";
 import {
   defaultLocale,
   getDictionary,
@@ -32,9 +33,9 @@ export function Header({ locale = defaultLocale }: { locale?: Locale }) {
             <Link
               key={p.provider}
               href={getLocalizedPath(locale, `/${p.provider}`)}
-              className="transition-colors hover:text-foreground/80 text-foreground/60"
+              className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground text-foreground/70"
             >
-              {p.displayName}
+              <ProviderLogo provider={p.provider} size={14} /> {p.displayName}
             </Link>
           ))}
           <Link
@@ -83,10 +84,10 @@ export function Header({ locale = defaultLocale }: { locale?: Locale }) {
               <Link
                 key={p.provider}
                 href={getLocalizedPath(locale, `/${p.provider}`)}
-                className="text-sm text-foreground/60 hover:text-foreground"
+                className="inline-flex items-center gap-2 text-sm text-foreground/75 hover:text-foreground"
                 onClick={() => setMobileOpen(false)}
               >
-                {p.displayName}
+                <ProviderLogo provider={p.provider} size={14} /> {p.displayName}
               </Link>
             ))}
             <Link

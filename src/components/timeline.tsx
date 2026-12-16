@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { FlatChangelogEntry, formatDate, getChangeTypeBadge } from "@/lib/data";
 import { defaultLocale, getLocalizedPath, Locale } from "@/lib/i18n";
+import { ProviderLogo } from "@/components/provider-logo";
 
 export function TimelineEntry({
   entry,
@@ -12,15 +13,17 @@ export function TimelineEntry({
   const badge = getChangeTypeBadge(entry.type, locale);
 
   return (
-    <div className="relative pl-8 pb-8 last:pb-0">
+    <div className="relative pl-10 pb-8 last:pb-0">
       {/* Timeline line */}
-      <div className="absolute left-3 top-0 h-full w-px bg-border" />
-      {/* Timeline dot */}
+      <div className="absolute left-3.5 top-0 h-full w-px bg-border" />
+      {/* Timeline logo badge */}
       <div
-        className="absolute left-1.5 top-1.5 h-4 w-4 rounded-full border-2 border-background"
-        style={{ backgroundColor: entry.providerColor }}
-      />
-      <div className="group rounded-lg border border-border/50 bg-card p-4 transition-colors hover:border-border">
+        className="absolute left-0.5 top-1 flex h-6 w-6 items-center justify-center rounded-full border bg-white shadow-sm"
+        style={{ borderColor: entry.providerColor }}
+      >
+        <ProviderLogo provider={entry.providerSlug} size={14} />
+      </div>
+      <div className="group rounded-lg border border-border bg-card p-4 shadow-sm transition-all hover:border-foreground/30 hover:shadow-sm">
         <div className="flex flex-wrap items-center gap-2 mb-2">
           <span className="text-xs text-muted-foreground">{formatDate(entry.date, locale)}</span>
           <span
@@ -30,9 +33,10 @@ export function TimelineEntry({
           </span>
           <Link
             href={getLocalizedPath(locale, `/${entry.providerSlug}`)}
-            className="text-xs font-medium hover:underline"
+            className="inline-flex items-center gap-1 text-xs font-medium hover:underline"
             style={{ color: entry.providerColor }}
           >
+            <ProviderLogo provider={entry.providerSlug} size={13} />
             {entry.providerName}
           </Link>
         </div>

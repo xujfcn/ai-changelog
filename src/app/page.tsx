@@ -3,6 +3,7 @@ import { getAllProviders, getRecentChangelog } from "@/lib/data";
 import { FilterableTimeline } from "@/components/filterable-timeline";
 import { ModelPositioningTimeline } from "@/components/model-positioning-timeline";
 import { buildPositionedModels } from "@/lib/model-timeline";
+import { ProviderLogo } from "@/components/provider-logo";
 import { LocalizedShell } from "@/components/localized-shell";
 import { defaultLocale, getDictionary, getLocalizedPath, Locale } from "@/lib/i18n";
 import { localizeFlatChangelogEntries } from "@/lib/localized-content";
@@ -101,30 +102,27 @@ export function HomePageContent({ locale = defaultLocale }: { locale?: Locale })
               <Link
                 key={p.provider}
                 href={getLocalizedPath(locale, `/${p.provider}`)}
-                className="inline-flex items-center rounded-full border border-border px-4 py-2 text-sm font-medium transition-colors hover:bg-accent"
+                className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-sm font-medium shadow-sm transition-colors hover:bg-accent"
               >
-                <span
-                  className="w-3 h-3 rounded-full mr-2"
-                  style={{ backgroundColor: p.color }}
-                />
+                <ProviderLogo provider={p.provider} size={16} />
                 {p.displayName}
               </Link>
             ))}
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-2xl mx-auto">
-            <div className="rounded-lg border border-border/50 bg-card p-4">
+            <div className="rounded-lg border border-border bg-card p-4 shadow-sm">
               <div className="text-2xl font-bold">{stats.providers}</div>
               <div className="text-sm text-muted-foreground">{t.common.providers}</div>
             </div>
-            <div className="rounded-lg border border-border/50 bg-card p-4">
+            <div className="rounded-lg border border-border bg-card p-4 shadow-sm">
               <div className="text-2xl font-bold">{stats.models}</div>
               <div className="text-sm text-muted-foreground">{t.home.models}</div>
             </div>
-            <div className="rounded-lg border border-border/50 bg-card p-4">
+            <div className="rounded-lg border border-border bg-card p-4 shadow-sm">
               <div className="text-2xl font-bold">{stats.activeModels}</div>
               <div className="text-sm text-muted-foreground">{t.home.activeModels}</div>
             </div>
-            <div className="rounded-lg border border-border/50 bg-card p-4">
+            <div className="rounded-lg border border-border bg-card p-4 shadow-sm">
               <div className="text-2xl font-bold">{stats.changes}</div>
               <div className="text-sm text-muted-foreground">{t.home.updatesTracked}</div>
             </div>

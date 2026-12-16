@@ -4,6 +4,7 @@ import { FlatChangelogEntry, getProvider } from "@/lib/data";
 import { ModelCard } from "@/components/model-card";
 import { FilterableTimeline } from "@/components/filterable-timeline";
 import { ModelPositioningTimeline } from "@/components/model-positioning-timeline";
+import { ProviderLogo } from "@/components/provider-logo";
 import { buildPositionedModels } from "@/lib/model-timeline";
 import { defaultLocale, getDictionary, getLocalizedPath, Locale } from "@/lib/i18n";
 import { localizeFlatChangelogEntries, localizeModelForDisplay } from "@/lib/localized-content";
@@ -53,7 +54,9 @@ export function ProviderPageContent({
 
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-2">
-          <div className="h-8 w-8 rounded-lg" style={{ backgroundColor: provider.color }} />
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-white shadow-sm">
+            <ProviderLogo provider={provider.provider} size={26} />
+          </div>
           <h1 className="text-3xl md:text-4xl font-bold">{provider.displayName}</h1>
         </div>
         <p className="text-muted-foreground">

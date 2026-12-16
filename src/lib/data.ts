@@ -142,13 +142,13 @@ export function getStatusBadge(
   const t = getDictionary(locale).common;
   switch (status) {
     case "active":
-      return { label: t.active, emoji: "✅", className: "bg-green-500/10 text-green-400 border-green-500/20" };
+      return { label: t.active, emoji: "✅", className: "bg-emerald-50 text-emerald-700 border-emerald-200" };
     case "deprecated":
-      return { label: t.deprecated, emoji: "⚠️", className: "bg-yellow-500/10 text-yellow-400 border-yellow-500/20" };
+      return { label: t.deprecated, emoji: "⚠️", className: "bg-amber-50 text-amber-700 border-amber-200" };
     case "preview":
-      return { label: t.preview, emoji: "🔬", className: "bg-blue-500/10 text-blue-400 border-blue-500/20" };
+      return { label: t.preview, emoji: "🔬", className: "bg-sky-50 text-sky-700 border-sky-200" };
     default:
-      return { label: status, emoji: "", className: "bg-gray-500/10 text-gray-400 border-gray-500/20" };
+      return { label: status, emoji: "", className: "bg-slate-100 text-slate-600 border-slate-200" };
   }
 }
 
@@ -159,14 +159,14 @@ export function getChangeTypeBadge(
   const t = getDictionary(locale).common;
   switch (type) {
     case "release":
-      return { label: t.newRelease, className: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20" };
+      return { label: t.newRelease, className: "bg-emerald-50 text-emerald-700 border-emerald-200" };
     case "update":
-      return { label: t.update, className: "bg-blue-500/10 text-blue-400 border-blue-500/20" };
+      return { label: t.update, className: "bg-sky-50 text-sky-700 border-sky-200" };
     case "pricing":
-      return { label: t.pricingChange, className: "bg-purple-500/10 text-purple-400 border-purple-500/20" };
+      return { label: t.pricingChange, className: "bg-purple-50 text-purple-700 border-purple-200" };
     case "deprecation":
-      return { label: t.deprecation, className: "bg-red-500/10 text-red-400 border-red-500/20" };
+      return { label: t.deprecation, className: "bg-rose-50 text-rose-700 border-rose-200" };
     default:
-      return { label: type, className: "bg-gray-500/10 text-gray-400 border-gray-500/20" };
+      return { label: type, className: "bg-slate-100 text-slate-600 border-slate-200" };
   }
 }

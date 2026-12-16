@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getAllProviders } from "@/lib/data";
+import { ProviderLogo } from "@/components/provider-logo";
 import { defaultLocale, getDictionary, getLocalizedPath, Locale } from "@/lib/i18n";
 import { apiText, crazyrouterLink } from "@/lib/crazyrouter";
 
@@ -26,9 +27,9 @@ export function Footer({ locale = defaultLocale }: { locale?: Locale }) {
                 <li key={p.provider}>
                   <Link
                     href={getLocalizedPath(locale, `/${p.provider}`)}
-                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                    className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
                   >
-                    {p.displayName}
+                    <ProviderLogo provider={p.provider} size={14} /> {p.displayName}
                   </Link>
                 </li>
               ))}

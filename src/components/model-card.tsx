@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Model, formatContextWindow, formatPrice, formatPriceUnit, getStatusBadge } from "@/lib/data";
 import { defaultLocale, getDictionary, getLocalizedPath, Locale } from "@/lib/i18n";
 import { localizeCapability } from "@/lib/localized-content";
+import { ProviderLogo } from "@/components/provider-logo";
 
 interface ModelCardProps {
   model: Model;
@@ -22,10 +23,15 @@ export function ModelCard({
   return (
     <Link
       href={getLocalizedPath(locale, `/${providerSlug}/${model.id}`)}
-      className="group block rounded-lg border border-border/50 bg-card p-4 transition-all hover:border-border hover:shadow-md"
+      className="group block rounded-lg border border-border bg-card p-4 shadow-sm transition-all hover:border-foreground/30 hover:shadow-md"
     >
-      <div className="flex items-start justify-between mb-2">
-        <h3 className="font-semibold text-foreground group-hover:underline">{model.name}</h3>
+      <div className="flex items-start justify-between gap-2 mb-2">
+        <div className="flex items-center gap-2 min-w-0">
+          <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-border bg-white">
+            <ProviderLogo provider={providerSlug} size={16} />
+          </span>
+          <h3 className="font-semibold text-foreground group-hover:underline truncate">{model.name}</h3>
+        </div>
         <span
           className={`inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-semibold ${status.className}`}
         >

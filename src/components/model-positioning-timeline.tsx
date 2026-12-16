@@ -15,11 +15,12 @@ import {
 import { crazyrouterLink } from "@/lib/crazyrouter";
 import { defaultLocale, getLocalizedPath, type Locale } from "@/lib/i18n";
 import { localizeCapability } from "@/lib/localized-content";
+import { getProviderLogoPath, ProviderLogo } from "@/components/provider-logo";
 
 const TIER_COLORS: Record<PositioningTier, string> = {
-  flagship: "text-emerald-600 dark:text-emerald-400",
-  mainstream: "text-sky-600 dark:text-sky-400",
-  value: "text-amber-600 dark:text-amber-400",
+  flagship: "text-emerald-700",
+  mainstream: "text-sky-700",
+  value: "text-amber-700",
 };
 
 function fmtUsd(val: number | null): string {
@@ -60,10 +61,10 @@ export function ModelPositioningTimeline({
   return (
     <section
       id="model-positioning-map"
-      className="my-8 overflow-hidden rounded-xl border border-border bg-card"
+      className="my-8 overflow-hidden rounded-xl border border-border bg-card shadow-sm"
       aria-labelledby={titleId}
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-muted/25 px-4 py-4 sm:px-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-muted/40 px-4 py-4 sm:px-5">
         <div>
           <div className="flex items-center gap-3">
             <span aria-hidden="true" className="font-mono text-[11px] text-muted-foreground">
@@ -145,7 +146,7 @@ export function ModelPositioningTimeline({
                     width={TIMELINE_WIDTH - 110}
                     height={lane.height}
                     fill="currentColor"
-                    fillOpacity=".045"
+                    fillOpacity=".06"
                   />
                   <path
                     d={`M98 ${lane.top + lane.height}H${TIMELINE_WIDTH - 12}`}
@@ -226,12 +227,23 @@ export function ModelPositioningTimeline({
                     <circle
                       cx={x}
                       cy={y}
-                      r="13"
-                      className="fill-background"
+                      r="14"
+                      fill="#ffffff"
                       stroke="currentColor"
-                      strokeWidth={active ? "2.2" : "1.2"}
+                      strokeWidth={active ? "2.2" : "1.25"}
                     />
-                    <circle cx={x} cy={y} r="5.5" fill={model.providerColor} />
+                    {getProviderLogoPath(model.providerSlug) ? (
+                      <image
+                        href={getProviderLogoPath(model.providerSlug)!}
+                        x={x - 8}
+                        y={y - 8}
+                        width="16"
+                        height="16"
+                        aria-hidden="true"
+                      />
+                    ) : (
+                      <circle cx={x} cy={y} r="5.5" fill={model.providerColor} />
+                    )}
                     <text
                       x={labelX}
                       y={y - 2}
@@ -253,13 +265,12 @@ export function ModelPositioningTimeline({
           {selected && (
             <div
               aria-live="polite"
-              className="flex flex-wrap items-center justify-between gap-3 border-t border-border bg-muted/25 px-4 py-3 text-xs sm:px-5"
+              className="flex flex-wrap items-center justify-between gap-3 border-t border-border bg-muted/40 px-4 py-3 text-xs sm:px-5"
             >
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-                <span
-                  className="inline-block h-2.5 w-2.5 rounded-full"
-                  style={{ backgroundColor: selected.providerColor }}
-                />
+                <span className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-border bg-white">
+                  <ProviderLogo provider={selected.providerSlug} size={14} />
+                </span>
                 <span className="text-sm font-semibold text-foreground">{selected.name}</span>
                 <span className={`font-medium ${TIER_COLORS[selected.tier]}`}>
                   {u.tiers[selected.tier]}
@@ -283,7 +294,7 @@ export function ModelPositioningTimeline({
                   </span>
                 )}
                 {selected.crazyrouterInput !== null && (
-                  <span className="font-medium text-emerald-600 dark:text-emerald-400">
+                  <span className="font-medium text-emerald-700">
                     {u.crPrice}: {fmtUsd(selected.crazyrouterInput)} / {fmtUsd(selected.crazyrouterOutput)}
                   </span>
                 )}
@@ -307,7 +318,7 @@ export function ModelPositioningTimeline({
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-medium text-emerald-600 underline underline-offset-4 hover:opacity-80 dark:text-emerald-400"
+                  className="font-medium text-emerald-700 underline underline-offset-4 hover:opacity-80"
                 >
                   {u.tryApi} ↗
                 </a>
