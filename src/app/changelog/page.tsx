@@ -1,7 +1,9 @@
 import { Metadata } from "next";
 import Link from "next/link";
-import { getAllChangelog } from "@/lib/data";
+import { getAllChangelog, getAllProviders } from "@/lib/data";
 import { FilterableTimeline } from "@/components/filterable-timeline";
+import { ModelPositioningTimeline } from "@/components/model-positioning-timeline";
+import { buildPositionedModels } from "@/lib/model-timeline";
 import { LocalizedShell } from "@/components/localized-shell";
 import { defaultLocale, getDictionary, getLocalizedPath, Locale } from "@/lib/i18n";
 import { localizeFlatChangelogEntries } from "@/lib/localized-content";
@@ -26,6 +28,7 @@ export default function ChangelogPage() {
 
 export function ChangelogPageContent({ locale = defaultLocale }: { locale?: Locale }) {
   const allChanges = localizeFlatChangelogEntries(getAllChangelog(), locale);
+  const positionedModels = buildPositionedModels(getAllProviders());
   const t = getDictionary(locale);
 
   return (
@@ -59,6 +62,14 @@ export function ChangelogPageContent({ locale = defaultLocale }: { locale?: Loca
           {t.common.rssFeed}
         </a>
       </div>
+
+      <ModelPositioningTimeline
+        models={positionedModels}
+        locale={locale}
+        showProviderFilter={true}
+        maxModels={12}
+        campaign="changelog_positioning_map"
+      />
 
       <FilterableTimeline entries={allChanges} locale={locale} />
     </div>

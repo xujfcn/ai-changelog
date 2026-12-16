@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { FlatChangelogEntry, getProvider } from "@/lib/data";
 import { ModelCard } from "@/components/model-card";
 import { FilterableTimeline } from "@/components/filterable-timeline";
+import { ModelPositioningTimeline } from "@/components/model-positioning-timeline";
+import { buildPositionedModels } from "@/lib/model-timeline";
 import { defaultLocale, getDictionary, getLocalizedPath, Locale } from "@/lib/i18n";
 import { localizeFlatChangelogEntries, localizeModelForDisplay } from "@/lib/localized-content";
 
@@ -20,6 +22,7 @@ export function ProviderPageContent({
   const localizedModels = provider.models.map((model) =>
     localizeModelForDisplay(model, provider.displayName, locale)
   );
+  const positionedModels = buildPositionedModels([provider]);
   const activeModels = localizedModels.filter((model) => model.status === "active");
   const deprecatedModels = localizedModels.filter((model) => model.status === "deprecated");
 
@@ -65,6 +68,14 @@ export function ProviderPageContent({
           </a>
         </p>
       </div>
+
+      <ModelPositioningTimeline
+        models={positionedModels}
+        locale={locale}
+        showProviderFilter={false}
+        maxModels={10}
+        campaign={`provider_${provider.provider}_timeline`}
+      />
 
       <section className="mb-12">
         <h2 className="text-xl font-bold mb-4">{t.provider.activeModels}</h2>

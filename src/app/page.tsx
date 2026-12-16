@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { getAllProviders, getRecentChangelog } from "@/lib/data";
 import { FilterableTimeline } from "@/components/filterable-timeline";
+import { ModelPositioningTimeline } from "@/components/model-positioning-timeline";
+import { buildPositionedModels } from "@/lib/model-timeline";
 import { LocalizedShell } from "@/components/localized-shell";
 import { defaultLocale, getDictionary, getLocalizedPath, Locale } from "@/lib/i18n";
 import { localizeFlatChangelogEntries } from "@/lib/localized-content";
@@ -64,6 +66,7 @@ export default function HomePage() {
 
 export function HomePageContent({ locale = defaultLocale }: { locale?: Locale }) {
   const providers = getAllProviders();
+  const positionedModels = buildPositionedModels(providers);
   const recentChanges = localizeFlatChangelogEntries(getRecentChangelog(30), locale);
   const t = getDictionary(locale);
 
@@ -127,6 +130,17 @@ export function HomePageContent({ locale = defaultLocale }: { locale?: Locale })
             </div>
           </div>
         </div>
+      </section>
+
+      {/* Recent Model Positioning Map */}
+      <section className="container mx-auto max-w-6xl px-4 pt-10">
+        <ModelPositioningTimeline
+          models={positionedModels}
+          locale={locale}
+          showProviderFilter={true}
+          maxModels={12}
+          campaign="homepage_positioning_map"
+        />
       </section>
 
       {/* Recent Changes */}
