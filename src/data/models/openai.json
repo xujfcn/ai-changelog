@@ -5,18 +5,222 @@
   "website": "https://openai.com",
   "models": [
     {
+      "id": "gpt-6.3-astra",
+      "name": "GPT-6.3 Astra",
+      "status": "active",
+      "contextWindow": 1050000,
+      "releaseDate": "2026-12-11",
+      "description": "OpenAI's flagship reasoning model with native audio/video processing, persistent working mode, and a 1.05M-token context window",
+      "pricing": {
+        "input": 8.0,
+        "output": 40.0,
+        "note": "Standard rate up to 272K input tokens; requests above 272K billed at $16.00 input / $60.00 output"
+      },
+      "capabilities": [
+        "text",
+        "vision",
+        "audio",
+        "video",
+        "reasoning",
+        "code",
+        "function-calling",
+        "json-mode"
+      ],
+      "changelog": [
+        {
+          "date": "2026-12-11",
+          "type": "release",
+          "description": "GPT-6.3 Astra released across ChatGPT and the OpenAI API (gpt-6.3-astra) with a 1,050,000-token context window, 128K max output, native audio/video processing, and persistent working mode"
+        },
+        {
+          "date": "2026-12-11",
+          "type": "pricing",
+          "description": "Standard API pricing kept at $8.00 per 1M input tokens and $40.00 per 1M output tokens (cached input $0.40) up to 272K input tokens; Fast mode at 2x and async background requests discounted up to 30%–40%"
+        }
+      ]
+    },
+    {
+      "id": "gpt-6.2-astra",
+      "name": "GPT-6.2 Astra",
+      "status": "active",
+      "contextWindow": 1050000,
+      "releaseDate": "2026-11-17",
+      "description": "Second-generation GPT-6 Astra frontier model introducing 20% lower base pricing than GPT-6 Astra; succeeded by GPT-6.3 Astra",
+      "pricing": {
+        "input": 8.0,
+        "output": 40.0,
+        "note": "Standard rate up to 272K input tokens; long-context tier applies above 272K"
+      },
+      "capabilities": [
+        "text",
+        "vision",
+        "reasoning",
+        "code",
+        "function-calling",
+        "json-mode"
+      ],
+      "changelog": [
+        {
+          "date": "2026-11-17",
+          "type": "release",
+          "description": "GPT-6.2 Astra released as the successor to GPT-6 Astra with stronger reasoning and coding reliability across a 1,050,000-token context window and 128K max output"
+        },
+        {
+          "date": "2026-11-17",
+          "type": "pricing",
+          "description": "API pricing cut 20% from GPT-6 Astra to $8.00 per 1M input tokens and $40.00 per 1M output tokens (cached input $0.40) up to 272K input tokens"
+        },
+        {
+          "date": "2026-12-11",
+          "type": "update",
+          "description": "Succeeded as OpenAI's flagship by GPT-6.3 Astra at the same base token pricing"
+        }
+      ]
+    },
+    {
+      "id": "gpt-6.2-sol",
+      "name": "GPT-6.2 Sol",
+      "status": "active",
+      "contextWindow": 1050000,
+      "releaseDate": "2026-11-17",
+      "description": "Updated GPT-6 Sol workhorse model for agentic coding, computer use, and production tool calling at $2/$10 per 1M tokens",
+      "pricing": {
+        "input": 2.0,
+        "output": 10.0,
+        "note": "Standard rate up to 272K input tokens; cached input $0.10 per 1M tokens"
+      },
+      "capabilities": [
+        "text",
+        "vision",
+        "reasoning",
+        "code",
+        "function-calling",
+        "json-mode"
+      ],
+      "changelog": [
+        {
+          "date": "2026-11-17",
+          "type": "release",
+          "description": "GPT-6.2 Sol released alongside GPT-6.2 Astra with improved agentic coding and tool-use reliability across a 1,050,000-token context window"
+        },
+        {
+          "date": "2026-11-17",
+          "type": "pricing",
+          "description": "Standard API pricing maintained at $2.00 per 1M input tokens and $10.00 per 1M output tokens (cached input $0.10) up to 272K input tokens"
+        }
+      ]
+    },
+    {
+      "id": "gpt-6.1-terra",
+      "name": "GPT-6.1 Terra",
+      "status": "active",
+      "contextWindow": 1050000,
+      "releaseDate": "2026-10-26",
+      "description": "Fast, cost-optimized GPT-6.1 model built for high-volume workflows, visual reasoning, and computer-use tasks",
+      "pricing": {
+        "input": 1.0,
+        "output": 5.0,
+        "note": "Standard rate up to 272K input tokens; cached input $0.05 per 1M tokens"
+      },
+      "capabilities": [
+        "text",
+        "vision",
+        "reasoning",
+        "code",
+        "function-calling",
+        "json-mode"
+      ],
+      "changelog": [
+        {
+          "date": "2026-10-26",
+          "type": "release",
+          "description": "GPT-6.1 Terra released for Chat Completions and the Responses API with a 1,050,000-token context window, visual reasoning, and computer-use support"
+        },
+        {
+          "date": "2026-10-26",
+          "type": "pricing",
+          "description": "Standard API pricing set at $1.00 per 1M input tokens and $5.00 per 1M output tokens (cached input $0.05) up to 272K input tokens"
+        }
+      ]
+    },
+    {
+      "id": "gpt-6.1-sol",
+      "name": "GPT-6.1 Sol",
+      "status": "active",
+      "contextWindow": 1050000,
+      "releaseDate": "2026-09-29",
+      "description": "GPT-6.1 workhorse model improving agentic coding and computer use with 95% prompt caching discounts; succeeded by GPT-6.2 Sol",
+      "pricing": {
+        "input": 2.0,
+        "output": 10.0,
+        "note": "Standard rate up to 272K input tokens; cached input $0.10 per 1M tokens"
+      },
+      "capabilities": [
+        "text",
+        "vision",
+        "reasoning",
+        "code",
+        "function-calling",
+        "json-mode"
+      ],
+      "changelog": [
+        {
+          "date": "2026-09-29",
+          "type": "release",
+          "description": "GPT-6.1 Sol released with stronger agentic coding, computer use, and long-context reliability across a 1,050,000-token context window and 128K max output"
+        },
+        {
+          "date": "2026-09-29",
+          "type": "pricing",
+          "description": "Standard API pricing kept at $2.00 per 1M input tokens and $10.00 per 1M output tokens while cached input dropped to $0.10 per 1M tokens (95% discount)"
+        },
+        {
+          "date": "2026-11-17",
+          "type": "update",
+          "description": "Succeeded by GPT-6.2 Sol at the same standard token rates"
+        }
+      ]
+    },
+    {
       "id": "gpt-6-astra",
       "name": "GPT-6 Astra",
       "status": "active",
       "contextWindow": 1050000,
       "releaseDate": "2026-09-03",
       "description": "OpenAI's frontier GPT-6 model, described as its most intelligent and aligned model, with cyber-sensitive capabilities gated behind a trusted-access program",
-      "pricing": { "input": 10.00, "output": 50.00 },
-      "capabilities": ["text", "vision", "reasoning", "code", "function-calling", "json-mode"],
+      "pricing": {
+        "input": 10.0,
+        "output": 50.0
+      },
+      "capabilities": [
+        "text",
+        "vision",
+        "reasoning",
+        "code",
+        "function-calling",
+        "json-mode"
+      ],
       "changelog": [
-        { "date": "2026-09-03", "type": "release", "description": "GPT-6 Astra unveiled and released as a limited preview with a 1,050,000-token context window, 128K max output, and an April 30, 2026 knowledge cutoff; OpenAI says it meets the Critical cybersecurity threshold under its Preparedness Framework" },
-        { "date": "2026-09-04", "type": "update", "description": "GPT-6 Astra rolled out to paid ChatGPT users in a restricted version that declines certain cybersecurity prompts" },
-        { "date": "2026-09-03", "type": "pricing", "description": "API pricing set at $10.00 per 1M input tokens and $50.00 per 1M output tokens (2.5x GPT-5.6 Sol); cached input $1.00, Batch at half price, Fast mode at 2x; requests above about 272K input tokens billed at $20.00 input and $75.00 output" }
+        {
+          "date": "2026-09-03",
+          "type": "release",
+          "description": "GPT-6 Astra unveiled and released as a limited preview with a 1,050,000-token context window, 128K max output, and an April 30, 2026 knowledge cutoff; OpenAI says it meets the Critical cybersecurity threshold under its Preparedness Framework"
+        },
+        {
+          "date": "2026-09-03",
+          "type": "pricing",
+          "description": "API pricing set at $10.00 per 1M input tokens and $50.00 per 1M output tokens (2.5x GPT-5.6 Sol); cached input $1.00, Batch at half price, Fast mode at 2x; requests above about 272K input tokens billed at $20.00 input and $75.00 output"
+        },
+        {
+          "date": "2026-09-04",
+          "type": "update",
+          "description": "GPT-6 Astra rolled out to paid ChatGPT users in a restricted version that declines certain cybersecurity prompts"
+        },
+        {
+          "date": "2026-11-17",
+          "type": "update",
+          "description": "Succeeded by GPT-6.2 Astra (and later GPT-6.3 Astra on December 11, 2026) at 20% lower standard input/output pricing"
+        }
       ]
     },
     {
@@ -26,11 +230,29 @@
       "contextWindow": 1050000,
       "releaseDate": "2026-09-22",
       "description": "GPT-6 workhorse model approaching GPT-6 Astra reliability at a fraction of the cost, with roughly half the factual errors of GPT-5.6 Sol",
-      "pricing": { "input": 2.00, "output": 10.00 },
-      "capabilities": ["text", "vision", "reasoning", "code", "function-calling", "json-mode"],
+      "pricing": {
+        "input": 2.0,
+        "output": 10.0
+      },
+      "capabilities": [
+        "text",
+        "vision",
+        "reasoning",
+        "code",
+        "function-calling",
+        "json-mode"
+      ],
       "changelog": [
-        { "date": "2026-09-22", "type": "release", "description": "GPT-6 Sol released with a 1,050,000-token context window, 128K max output, and an April 20, 2026 knowledge cutoff" },
-        { "date": "2026-09-22", "type": "pricing", "description": "API pricing set at $2.00 per 1M input tokens and $10.00 per 1M output tokens, half of GPT-5.6 Sol; cached input $0.20 per 1M tokens; OpenAI says the cut is permanent rather than promotional" }
+        {
+          "date": "2026-09-22",
+          "type": "release",
+          "description": "GPT-6 Sol released with a 1,050,000-token context window, 128K max output, and an April 20, 2026 knowledge cutoff"
+        },
+        {
+          "date": "2026-09-22",
+          "type": "pricing",
+          "description": "API pricing set at $2.00 per 1M input tokens and $10.00 per 1M output tokens, half of GPT-5.6 Sol; cached input $0.20 per 1M tokens; OpenAI says the cut is permanent rather than promotional"
+        }
       ]
     },
     {
@@ -40,11 +262,29 @@
       "contextWindow": 1050000,
       "releaseDate": "2026-09-22",
       "description": "Fast, cost-efficient GPT-6 model for high-volume chat, classification, and lightweight agentic tasks, with a new $0.10 per 1M input price floor",
-      "pricing": { "input": 0.10, "output": 0.50 },
-      "capabilities": ["text", "vision", "reasoning", "code", "function-calling", "json-mode"],
+      "pricing": {
+        "input": 0.1,
+        "output": 0.5
+      },
+      "capabilities": [
+        "text",
+        "vision",
+        "reasoning",
+        "code",
+        "function-calling",
+        "json-mode"
+      ],
       "changelog": [
-        { "date": "2026-09-22", "type": "release", "description": "GPT-6 Luna released with a 1,050,000-token context window, 128K max output, and a May 18, 2026 knowledge cutoff; supports reasoning effort from none to max" },
-        { "date": "2026-09-22", "type": "pricing", "description": "API pricing set at $0.10 per 1M input tokens and $0.50 per 1M output tokens, half of GPT-5.6 Luna; cached input $0.01 per 1M tokens" }
+        {
+          "date": "2026-09-22",
+          "type": "release",
+          "description": "GPT-6 Luna released with a 1,050,000-token context window, 128K max output, and a May 18, 2026 knowledge cutoff; supports reasoning effort from none to max"
+        },
+        {
+          "date": "2026-09-22",
+          "type": "pricing",
+          "description": "API pricing set at $0.10 per 1M input tokens and $0.50 per 1M output tokens, half of GPT-5.6 Luna; cached input $0.01 per 1M tokens"
+        }
       ]
     },
     {
@@ -54,15 +294,49 @@
       "contextWindow": 1050000,
       "releaseDate": "2026-07-09",
       "description": "Flagship of the GPT-5.6 family for complex reasoning, coding, and agentic workloads; succeeded by GPT-6 Sol",
-      "pricing": { "input": 4.00, "output": 20.00, "note": "Promotional rate through November 21, 2026" },
-      "capabilities": ["text", "vision", "reasoning", "code", "function-calling", "json-mode"],
+      "pricing": {
+        "input": 4.0,
+        "output": 20.0
+      },
+      "capabilities": [
+        "text",
+        "vision",
+        "reasoning",
+        "code",
+        "function-calling",
+        "json-mode"
+      ],
       "changelog": [
-        { "date": "2026-06-26", "type": "update", "description": "GPT-5.6 Sol, Terra, and Luna made available as a limited preview to about 20 trusted partner organizations while under U.S. government review" },
-        { "date": "2026-07-09", "type": "release", "description": "GPT-5.6 Sol released to the public as OpenAI's flagship and strongest coding and cybersecurity model, introducing the Sol/Terra/Luna capability-tier naming" },
-        { "date": "2026-07-09", "type": "pricing", "description": "Launch pricing set at $5.00 per 1M input tokens and $30.00 per 1M output tokens; Fast mode on Cerebras at $12.50 input and $75.00 output" },
-        { "date": "2026-08-10", "type": "update", "description": "GPT-5.6-Cyber variant launched for cyber-defense partners" },
-        { "date": "2026-08-21", "type": "pricing", "description": "API and credit pricing cut by more than 20% to $4.00 per 1M input tokens and $20.00 per 1M output tokens for three months, through at least November 21, 2026" },
-        { "date": "2026-09-22", "type": "update", "description": "Succeeded by GPT-6 Sol, which launched at half the price" }
+        {
+          "date": "2026-06-26",
+          "type": "update",
+          "description": "GPT-5.6 Sol, Terra, and Luna made available as a limited preview to about 20 trusted partner organizations while under U.S. government review"
+        },
+        {
+          "date": "2026-07-09",
+          "type": "release",
+          "description": "GPT-5.6 Sol released to the public as OpenAI's flagship and strongest coding and cybersecurity model, introducing the Sol/Terra/Luna capability-tier naming"
+        },
+        {
+          "date": "2026-07-09",
+          "type": "pricing",
+          "description": "Launch pricing set at $5.00 per 1M input tokens and $30.00 per 1M output tokens; Fast mode on Cerebras at $12.50 input and $75.00 output"
+        },
+        {
+          "date": "2026-08-10",
+          "type": "update",
+          "description": "GPT-5.6-Cyber variant launched for cyber-defense partners"
+        },
+        {
+          "date": "2026-08-21",
+          "type": "pricing",
+          "description": "API and credit pricing cut by more than 20% to $4.00 per 1M input tokens and $20.00 per 1M output tokens for three months, through at least November 21, 2026"
+        },
+        {
+          "date": "2026-09-22",
+          "type": "update",
+          "description": "Succeeded by GPT-6 Sol, which launched at half the price"
+        }
       ]
     },
     {
@@ -72,12 +346,34 @@
       "contextWindow": 1050000,
       "releaseDate": "2026-07-09",
       "description": "Balanced GPT-5.6 model for everyday work, competitive with GPT-5.5 at half the cost",
-      "pricing": { "input": 2.00, "output": 12.00 },
-      "capabilities": ["text", "vision", "reasoning", "code", "function-calling", "json-mode"],
+      "pricing": {
+        "input": 2.0,
+        "output": 12.0
+      },
+      "capabilities": [
+        "text",
+        "vision",
+        "reasoning",
+        "code",
+        "function-calling",
+        "json-mode"
+      ],
       "changelog": [
-        { "date": "2026-07-09", "type": "release", "description": "GPT-5.6 Terra released as the mid-tier GPT-5.6 model, replacing the former mini tier" },
-        { "date": "2026-07-09", "type": "pricing", "description": "Launch pricing set at $2.50 per 1M input tokens and $15.00 per 1M output tokens" },
-        { "date": "2026-07-30", "type": "pricing", "description": "Price reduced 20% to $2.00 per 1M input tokens and $12.00 per 1M output tokens" }
+        {
+          "date": "2026-07-09",
+          "type": "release",
+          "description": "GPT-5.6 Terra released as the mid-tier GPT-5.6 model, replacing the former mini tier"
+        },
+        {
+          "date": "2026-07-09",
+          "type": "pricing",
+          "description": "Launch pricing set at $2.50 per 1M input tokens and $15.00 per 1M output tokens"
+        },
+        {
+          "date": "2026-07-30",
+          "type": "pricing",
+          "description": "Price reduced 20% to $2.00 per 1M input tokens and $12.00 per 1M output tokens"
+        }
       ]
     },
     {
@@ -87,13 +383,39 @@
       "contextWindow": 1050000,
       "releaseDate": "2026-07-09",
       "description": "Most cost-efficient GPT-5.6 model for high-throughput tasks; succeeded by GPT-6 Luna",
-      "pricing": { "input": 0.20, "output": 1.20 },
-      "capabilities": ["text", "vision", "reasoning", "code", "function-calling", "json-mode"],
+      "pricing": {
+        "input": 0.2,
+        "output": 1.2
+      },
+      "capabilities": [
+        "text",
+        "vision",
+        "reasoning",
+        "code",
+        "function-calling",
+        "json-mode"
+      ],
       "changelog": [
-        { "date": "2026-07-09", "type": "release", "description": "GPT-5.6 Luna released as the fastest and lowest-cost GPT-5.6 model, replacing the former nano tier" },
-        { "date": "2026-07-09", "type": "pricing", "description": "Launch pricing set at $1.00 per 1M input tokens and $6.00 per 1M output tokens" },
-        { "date": "2026-07-30", "type": "pricing", "description": "Price reduced 80% to $0.20 per 1M input tokens and $1.20 per 1M output tokens" },
-        { "date": "2026-09-22", "type": "update", "description": "Succeeded by GPT-6 Luna, which launched at half the price" }
+        {
+          "date": "2026-07-09",
+          "type": "release",
+          "description": "GPT-5.6 Luna released as the fastest and lowest-cost GPT-5.6 model, replacing the former nano tier"
+        },
+        {
+          "date": "2026-07-09",
+          "type": "pricing",
+          "description": "Launch pricing set at $1.00 per 1M input tokens and $6.00 per 1M output tokens"
+        },
+        {
+          "date": "2026-07-30",
+          "type": "pricing",
+          "description": "Price reduced 80% to $0.20 per 1M input tokens and $1.20 per 1M output tokens"
+        },
+        {
+          "date": "2026-09-22",
+          "type": "update",
+          "description": "Succeeded by GPT-6 Luna, which launched at half the price"
+        }
       ]
     },
     {
@@ -103,11 +425,27 @@
       "contextWindow": 1000000,
       "releaseDate": "2026-02-15",
       "description": "Most capable GPT model with 1M context window and enhanced reasoning",
-      "pricing": { "input": 3.00, "output": 12.00 },
-      "capabilities": ["text", "vision", "function-calling", "json-mode"],
+      "pricing": {
+        "input": 3.0,
+        "output": 12.0
+      },
+      "capabilities": [
+        "text",
+        "vision",
+        "function-calling",
+        "json-mode"
+      ],
       "changelog": [
-        { "date": "2026-02-15", "type": "release", "description": "Initial release of GPT-5.4 with 1M context window" },
-        { "date": "2026-03-01", "type": "pricing", "description": "API pricing set at $3.00 per 1M input tokens and $12.00 per 1M output tokens" }
+        {
+          "date": "2026-02-15",
+          "type": "release",
+          "description": "Initial release of GPT-5.4 with 1M context window"
+        },
+        {
+          "date": "2026-03-01",
+          "type": "pricing",
+          "description": "API pricing set at $3.00 per 1M input tokens and $12.00 per 1M output tokens"
+        }
       ]
     },
     {
@@ -117,15 +455,49 @@
       "contextWindow": 1000000,
       "releaseDate": "2026-04-23",
       "description": "Frontier GPT model for professional work, coding, and complex reasoning in ChatGPT and Codex",
-      "pricing": { "input": 5.00, "output": 30.00 },
-      "capabilities": ["text", "vision", "reasoning", "code", "function-calling", "json-mode"],
+      "pricing": {
+        "input": 5.0,
+        "output": 30.0
+      },
+      "capabilities": [
+        "text",
+        "vision",
+        "reasoning",
+        "code",
+        "function-calling",
+        "json-mode"
+      ],
       "changelog": [
-        { "date": "2026-04-23", "type": "release", "description": "GPT-5.5 introduced for ChatGPT and Codex as OpenAI's frontier model for complex professional work" },
-        { "date": "2026-04-24", "type": "update", "description": "GPT-5.5 became available in the API with a 1M context window" },
-        { "date": "2026-04-24", "type": "pricing", "description": "API pricing set at $5.00 per 1M input tokens and $30.00 per 1M output tokens" },
-        { "date": "2026-05-28", "type": "update", "description": "ChatGPT and API update improved GPT-5.5 Instant style and removed Canvas from GPT-5.5 Instant and Thinking" },
-        { "date": "2026-07-09", "type": "update", "description": "Succeeded by the GPT-5.6 family (Sol, Terra, Luna) as OpenAI's frontier lineup" },
-        { "date": "2026-07-30", "type": "update", "description": "Priority processing renamed Fast mode across the API; service_tier accepts either priority or fast" }
+        {
+          "date": "2026-04-23",
+          "type": "release",
+          "description": "GPT-5.5 introduced for ChatGPT and Codex as OpenAI's frontier model for complex professional work"
+        },
+        {
+          "date": "2026-04-24",
+          "type": "update",
+          "description": "GPT-5.5 became available in the API with a 1M context window"
+        },
+        {
+          "date": "2026-04-24",
+          "type": "pricing",
+          "description": "API pricing set at $5.00 per 1M input tokens and $30.00 per 1M output tokens"
+        },
+        {
+          "date": "2026-05-28",
+          "type": "update",
+          "description": "ChatGPT and API update improved GPT-5.5 Instant style and removed Canvas from GPT-5.5 Instant and Thinking"
+        },
+        {
+          "date": "2026-07-09",
+          "type": "update",
+          "description": "Succeeded by the GPT-5.6 family (Sol, Terra, Luna) as OpenAI's frontier lineup"
+        },
+        {
+          "date": "2026-07-30",
+          "type": "update",
+          "description": "Priority processing renamed Fast mode across the API; service_tier accepts either priority or fast"
+        }
       ]
     },
     {
@@ -135,12 +507,33 @@
       "contextWindow": 1000000,
       "releaseDate": "2026-04-23",
       "description": "Higher-compute GPT-5.5 variant for the most difficult reasoning and coding tasks",
-      "pricing": { "input": 30.00, "output": 180.00 },
-      "capabilities": ["text", "vision", "reasoning", "code", "extended-thinking"],
+      "pricing": {
+        "input": 30.0,
+        "output": 180.0
+      },
+      "capabilities": [
+        "text",
+        "vision",
+        "reasoning",
+        "code",
+        "extended-thinking"
+      ],
       "changelog": [
-        { "date": "2026-04-23", "type": "release", "description": "GPT-5.5 Pro introduced as the high-compute GPT-5.5 mode for harder questions and higher-accuracy work" },
-        { "date": "2026-04-24", "type": "update", "description": "GPT-5.5 Pro became available in the API for higher-accuracy work" },
-        { "date": "2026-04-24", "type": "pricing", "description": "API pricing set at $30.00 per 1M input tokens and $180.00 per 1M output tokens" }
+        {
+          "date": "2026-04-23",
+          "type": "release",
+          "description": "GPT-5.5 Pro introduced as the high-compute GPT-5.5 mode for harder questions and higher-accuracy work"
+        },
+        {
+          "date": "2026-04-24",
+          "type": "update",
+          "description": "GPT-5.5 Pro became available in the API for higher-accuracy work"
+        },
+        {
+          "date": "2026-04-24",
+          "type": "pricing",
+          "description": "API pricing set at $30.00 per 1M input tokens and $180.00 per 1M output tokens"
+        }
       ]
     },
     {
@@ -150,11 +543,29 @@
       "contextWindow": 128000,
       "releaseDate": "2026-05-05",
       "description": "Default ChatGPT model optimized for fast, accurate, concise everyday assistance and personalization",
-      "pricing": { "input": null, "output": null, "note": "Available in the API through the chat-latest alias" },
-      "capabilities": ["text", "vision", "web-search", "personalization", "function-calling"],
+      "pricing": {
+        "input": null,
+        "output": null,
+        "note": "Available in the API through the chat-latest alias"
+      },
+      "capabilities": [
+        "text",
+        "vision",
+        "web-search",
+        "personalization",
+        "function-calling"
+      ],
       "changelog": [
-        { "date": "2026-05-05", "type": "release", "description": "GPT-5.5 Instant rolled out as ChatGPT's default model for all users and as chat-latest in the API, replacing GPT-5.3 Instant" },
-        { "date": "2026-05-28", "type": "update", "description": "Updated in ChatGPT and the API for more natural, better-paced responses with fewer overly long or bullet-heavy answers" }
+        {
+          "date": "2026-05-05",
+          "type": "release",
+          "description": "GPT-5.5 Instant rolled out as ChatGPT's default model for all users and as chat-latest in the API, replacing GPT-5.3 Instant"
+        },
+        {
+          "date": "2026-05-28",
+          "type": "update",
+          "description": "Updated in ChatGPT and the API for more natural, better-paced responses with fewer overly long or bullet-heavy answers"
+        }
       ]
     },
     {
@@ -164,12 +575,33 @@
       "contextWindow": 400000,
       "releaseDate": "2026-03-17",
       "description": "Smaller GPT-5.4 variant optimized for lower latency and cost while retaining strong tool and coding performance",
-      "pricing": { "input": 0.75, "output": 4.50 },
-      "capabilities": ["text", "vision", "function-calling", "json-mode", "code"],
+      "pricing": {
+        "input": 0.75,
+        "output": 4.5
+      },
+      "capabilities": [
+        "text",
+        "vision",
+        "function-calling",
+        "json-mode",
+        "code"
+      ],
       "changelog": [
-        { "date": "2026-03-17", "type": "release", "description": "GPT-5.4 Mini released in the API, Codex, and ChatGPT with 400K context" },
-        { "date": "2026-03-17", "type": "pricing", "description": "API pricing set at $0.75 per 1M input tokens and $4.50 per 1M output tokens" },
-        { "date": "2026-03-18", "type": "update", "description": "Rolled out in ChatGPT as Thinking access for Free and Go users and as a fallback for GPT-5.4 Thinking limits" }
+        {
+          "date": "2026-03-17",
+          "type": "release",
+          "description": "GPT-5.4 Mini released in the API, Codex, and ChatGPT with 400K context"
+        },
+        {
+          "date": "2026-03-17",
+          "type": "pricing",
+          "description": "API pricing set at $0.75 per 1M input tokens and $4.50 per 1M output tokens"
+        },
+        {
+          "date": "2026-03-18",
+          "type": "update",
+          "description": "Rolled out in ChatGPT as Thinking access for Free and Go users and as a fallback for GPT-5.4 Thinking limits"
+        }
       ]
     },
     {
@@ -179,11 +611,27 @@
       "contextWindow": 400000,
       "releaseDate": "2026-03-17",
       "description": "Lowest-cost GPT-5.4 family model for high-throughput classification, extraction, and lightweight agent tasks",
-      "pricing": { "input": 0.20, "output": 1.25 },
-      "capabilities": ["text", "function-calling", "json-mode", "reasoning"],
+      "pricing": {
+        "input": 0.2,
+        "output": 1.25
+      },
+      "capabilities": [
+        "text",
+        "function-calling",
+        "json-mode",
+        "reasoning"
+      ],
       "changelog": [
-        { "date": "2026-03-17", "type": "release", "description": "GPT-5.4 Nano released for latency-sensitive and high-volume workloads in the API" },
-        { "date": "2026-03-17", "type": "pricing", "description": "API pricing set at $0.20 per 1M input tokens and $1.25 per 1M output tokens" }
+        {
+          "date": "2026-03-17",
+          "type": "release",
+          "description": "GPT-5.4 Nano released for latency-sensitive and high-volume workloads in the API"
+        },
+        {
+          "date": "2026-03-17",
+          "type": "pricing",
+          "description": "API pricing set at $0.20 per 1M input tokens and $1.25 per 1M output tokens"
+        }
       ]
     },
     {
@@ -193,11 +641,27 @@
       "contextWindow": 512000,
       "releaseDate": "2025-12-10",
       "description": "High-performance GPT model with 512K context window",
-      "pricing": { "input": 1.50, "output": 6.00 },
-      "capabilities": ["text", "vision", "function-calling", "json-mode"],
+      "pricing": {
+        "input": 1.5,
+        "output": 6.0
+      },
+      "capabilities": [
+        "text",
+        "vision",
+        "function-calling",
+        "json-mode"
+      ],
       "changelog": [
-        { "date": "2025-12-10", "type": "release", "description": "Initial release of GPT-5.2 with 512K context" },
-        { "date": "2026-01-15", "type": "update", "description": "Improved instruction following and reduced hallucination rate" }
+        {
+          "date": "2025-12-10",
+          "type": "release",
+          "description": "Initial release of GPT-5.2 with 512K context"
+        },
+        {
+          "date": "2026-01-15",
+          "type": "update",
+          "description": "Improved instruction following and reduced hallucination rate"
+        }
       ]
     },
     {
@@ -207,11 +671,27 @@
       "contextWindow": 256000,
       "releaseDate": "2025-10-01",
       "description": "Balanced GPT-5 series model with strong reasoning capabilities",
-      "pricing": { "input": 1.25, "output": 5.00 },
-      "capabilities": ["text", "vision", "function-calling", "json-mode"],
+      "pricing": {
+        "input": 1.25,
+        "output": 5.0
+      },
+      "capabilities": [
+        "text",
+        "vision",
+        "function-calling",
+        "json-mode"
+      ],
       "changelog": [
-        { "date": "2025-10-01", "type": "release", "description": "Initial release of GPT-5.1" },
-        { "date": "2025-11-15", "type": "update", "description": "Improved multilingual performance" }
+        {
+          "date": "2025-10-01",
+          "type": "release",
+          "description": "Initial release of GPT-5.1"
+        },
+        {
+          "date": "2025-11-15",
+          "type": "update",
+          "description": "Improved multilingual performance"
+        }
       ]
     },
     {
@@ -221,11 +701,27 @@
       "contextWindow": 128000,
       "releaseDate": "2025-08-01",
       "description": "First model in the GPT-5 series, major leap in reasoning and knowledge",
-      "pricing": { "input": 2.00, "output": 8.00 },
-      "capabilities": ["text", "vision", "function-calling", "json-mode"],
+      "pricing": {
+        "input": 2.0,
+        "output": 8.0
+      },
+      "capabilities": [
+        "text",
+        "vision",
+        "function-calling",
+        "json-mode"
+      ],
       "changelog": [
-        { "date": "2025-08-01", "type": "release", "description": "GPT-5 launched — significant improvement over GPT-4 series" },
-        { "date": "2025-09-01", "type": "pricing", "description": "Price reduced from $3.00/$12.00 to $2.00/$8.00" }
+        {
+          "date": "2025-08-01",
+          "type": "release",
+          "description": "GPT-5 launched — significant improvement over GPT-4 series"
+        },
+        {
+          "date": "2025-09-01",
+          "type": "pricing",
+          "description": "Price reduced from $3.00/$12.00 to $2.00/$8.00"
+        }
       ]
     },
     {
@@ -235,11 +731,27 @@
       "contextWindow": 1000000,
       "releaseDate": "2025-04-14",
       "description": "Enhanced GPT-4 with 1M context window and improved coding",
-      "pricing": { "input": 2.00, "output": 8.00 },
-      "capabilities": ["text", "vision", "function-calling", "json-mode"],
+      "pricing": {
+        "input": 2.0,
+        "output": 8.0
+      },
+      "capabilities": [
+        "text",
+        "vision",
+        "function-calling",
+        "json-mode"
+      ],
       "changelog": [
-        { "date": "2025-04-14", "type": "release", "description": "GPT-4.1 released with 1M context window, best-in-class coding" },
-        { "date": "2025-05-01", "type": "update", "description": "Improved function calling reliability" }
+        {
+          "date": "2025-04-14",
+          "type": "release",
+          "description": "GPT-4.1 released with 1M context window, best-in-class coding"
+        },
+        {
+          "date": "2025-05-01",
+          "type": "update",
+          "description": "Improved function calling reliability"
+        }
       ]
     },
     {
@@ -249,10 +761,22 @@
       "contextWindow": 1000000,
       "releaseDate": "2025-04-14",
       "description": "Cost-effective GPT-4.1 variant with 1M context window",
-      "pricing": { "input": 0.40, "output": 1.60 },
-      "capabilities": ["text", "vision", "function-calling", "json-mode"],
+      "pricing": {
+        "input": 0.4,
+        "output": 1.6
+      },
+      "capabilities": [
+        "text",
+        "vision",
+        "function-calling",
+        "json-mode"
+      ],
       "changelog": [
-        { "date": "2025-04-14", "type": "release", "description": "GPT-4.1 Mini released alongside GPT-4.1" }
+        {
+          "date": "2025-04-14",
+          "type": "release",
+          "description": "GPT-4.1 Mini released alongside GPT-4.1"
+        }
       ]
     },
     {
@@ -262,12 +786,33 @@
       "contextWindow": 128000,
       "releaseDate": "2024-05-13",
       "description": "Omni model with native multimodal capabilities",
-      "pricing": { "input": 2.50, "output": 10.00 },
-      "capabilities": ["text", "vision", "audio", "function-calling", "json-mode"],
+      "pricing": {
+        "input": 2.5,
+        "output": 10.0
+      },
+      "capabilities": [
+        "text",
+        "vision",
+        "audio",
+        "function-calling",
+        "json-mode"
+      ],
       "changelog": [
-        { "date": "2024-05-13", "type": "release", "description": "GPT-4o launched as first natively multimodal model" },
-        { "date": "2024-08-06", "type": "update", "description": "gpt-4o-2024-08-06 update with structured outputs" },
-        { "date": "2024-11-20", "type": "update", "description": "gpt-4o-2024-11-20 with improved creative writing" }
+        {
+          "date": "2024-05-13",
+          "type": "release",
+          "description": "GPT-4o launched as first natively multimodal model"
+        },
+        {
+          "date": "2024-08-06",
+          "type": "update",
+          "description": "gpt-4o-2024-08-06 update with structured outputs"
+        },
+        {
+          "date": "2024-11-20",
+          "type": "update",
+          "description": "gpt-4o-2024-11-20 with improved creative writing"
+        }
       ]
     },
     {
@@ -277,10 +822,22 @@
       "contextWindow": 128000,
       "releaseDate": "2024-07-18",
       "description": "Small, affordable multimodal model for lightweight tasks",
-      "pricing": { "input": 0.15, "output": 0.60 },
-      "capabilities": ["text", "vision", "function-calling", "json-mode"],
+      "pricing": {
+        "input": 0.15,
+        "output": 0.6
+      },
+      "capabilities": [
+        "text",
+        "vision",
+        "function-calling",
+        "json-mode"
+      ],
       "changelog": [
-        { "date": "2024-07-18", "type": "release", "description": "GPT-4o Mini launched as affordable alternative to GPT-4o" }
+        {
+          "date": "2024-07-18",
+          "type": "release",
+          "description": "GPT-4o Mini launched as affordable alternative to GPT-4o"
+        }
       ]
     },
     {
@@ -290,10 +847,22 @@
       "contextWindow": 200000,
       "releaseDate": "2025-04-16",
       "description": "Compact reasoning model optimized for STEM and coding tasks",
-      "pricing": { "input": 1.10, "output": 4.40 },
-      "capabilities": ["text", "vision", "reasoning", "function-calling"],
+      "pricing": {
+        "input": 1.1,
+        "output": 4.4
+      },
+      "capabilities": [
+        "text",
+        "vision",
+        "reasoning",
+        "function-calling"
+      ],
       "changelog": [
-        { "date": "2025-04-16", "type": "release", "description": "o4-mini released with enhanced STEM reasoning capabilities" }
+        {
+          "date": "2025-04-16",
+          "type": "release",
+          "description": "o4-mini released with enhanced STEM reasoning capabilities"
+        }
       ]
     },
     {
@@ -304,11 +873,27 @@
       "releaseDate": "2025-04-16",
       "deprecationDate": "2026-08-26",
       "description": "Advanced reasoning model with breakthrough performance on complex tasks",
-      "pricing": { "input": 10.00, "output": 40.00 },
-      "capabilities": ["text", "vision", "reasoning", "function-calling"],
+      "pricing": {
+        "input": 10.0,
+        "output": 40.0
+      },
+      "capabilities": [
+        "text",
+        "vision",
+        "reasoning",
+        "function-calling"
+      ],
       "changelog": [
-        { "date": "2025-04-16", "type": "release", "description": "o3 launched with state-of-the-art reasoning on ARC-AGI and math benchmarks" },
-        { "date": "2026-05-28", "type": "deprecation", "description": "OpenAI announced that o3 will be retired from ChatGPT on August 26, 2026 after a 90-day sunset period" }
+        {
+          "date": "2025-04-16",
+          "type": "release",
+          "description": "o3 launched with state-of-the-art reasoning on ARC-AGI and math benchmarks"
+        },
+        {
+          "date": "2026-05-28",
+          "type": "deprecation",
+          "description": "OpenAI announced that o3 will be retired from ChatGPT on August 26, 2026 after a 90-day sunset period"
+        }
       ]
     },
     {
@@ -318,10 +903,21 @@
       "contextWindow": 200000,
       "releaseDate": "2025-01-31",
       "description": "Cost-effective reasoning model for STEM and analytical tasks",
-      "pricing": { "input": 1.10, "output": 4.40 },
-      "capabilities": ["text", "reasoning", "function-calling"],
+      "pricing": {
+        "input": 1.1,
+        "output": 4.4
+      },
+      "capabilities": [
+        "text",
+        "reasoning",
+        "function-calling"
+      ],
       "changelog": [
-        { "date": "2025-01-31", "type": "release", "description": "o3-mini released as affordable reasoning model" }
+        {
+          "date": "2025-01-31",
+          "type": "release",
+          "description": "o3-mini released as affordable reasoning model"
+        }
       ]
     },
     {
@@ -331,11 +927,26 @@
       "contextWindow": 200000,
       "releaseDate": "2024-12-17",
       "description": "First-generation reasoning model with chain-of-thought",
-      "pricing": { "input": 15.00, "output": 60.00 },
-      "capabilities": ["text", "vision", "reasoning"],
+      "pricing": {
+        "input": 15.0,
+        "output": 60.0
+      },
+      "capabilities": [
+        "text",
+        "vision",
+        "reasoning"
+      ],
       "changelog": [
-        { "date": "2024-09-12", "type": "release", "description": "o1-preview launched as first reasoning model" },
-        { "date": "2024-12-17", "type": "update", "description": "Full o1 model released with vision support and 200K context" }
+        {
+          "date": "2024-09-12",
+          "type": "release",
+          "description": "o1-preview launched as first reasoning model"
+        },
+        {
+          "date": "2024-12-17",
+          "type": "update",
+          "description": "Full o1 model released with vision support and 200K context"
+        }
       ]
     },
     {
@@ -345,10 +956,20 @@
       "contextWindow": 128000,
       "releaseDate": "2024-09-12",
       "description": "Compact reasoning model optimized for STEM tasks",
-      "pricing": { "input": 3.00, "output": 12.00 },
-      "capabilities": ["text", "reasoning"],
+      "pricing": {
+        "input": 3.0,
+        "output": 12.0
+      },
+      "capabilities": [
+        "text",
+        "reasoning"
+      ],
       "changelog": [
-        { "date": "2024-09-12", "type": "release", "description": "o1-mini launched alongside o1-preview" }
+        {
+          "date": "2024-09-12",
+          "type": "release",
+          "description": "o1-mini launched alongside o1-preview"
+        }
       ]
     },
     {
@@ -359,11 +980,27 @@
       "releaseDate": "2024-04-09",
       "deprecationDate": "2025-06-01",
       "description": "Previous flagship model, replaced by GPT-4o series",
-      "pricing": { "input": 10.00, "output": 30.00 },
-      "capabilities": ["text", "vision", "function-calling", "json-mode"],
+      "pricing": {
+        "input": 10.0,
+        "output": 30.0
+      },
+      "capabilities": [
+        "text",
+        "vision",
+        "function-calling",
+        "json-mode"
+      ],
       "changelog": [
-        { "date": "2024-04-09", "type": "release", "description": "GPT-4 Turbo with Vision launched" },
-        { "date": "2025-06-01", "type": "deprecation", "description": "Deprecated in favor of GPT-4o and GPT-5 series" }
+        {
+          "date": "2024-04-09",
+          "type": "release",
+          "description": "GPT-4 Turbo with Vision launched"
+        },
+        {
+          "date": "2025-06-01",
+          "type": "deprecation",
+          "description": "Deprecated in favor of GPT-4o and GPT-5 series"
+        }
       ]
     },
     {
@@ -374,12 +1011,30 @@
       "releaseDate": "2023-03-01",
       "deprecationDate": "2025-01-01",
       "description": "Legacy model, replaced by GPT-4o Mini",
-      "pricing": { "input": 0.50, "output": 1.50 },
-      "capabilities": ["text", "function-calling"],
+      "pricing": {
+        "input": 0.5,
+        "output": 1.5
+      },
+      "capabilities": [
+        "text",
+        "function-calling"
+      ],
       "changelog": [
-        { "date": "2023-03-01", "type": "release", "description": "GPT-3.5 Turbo launched" },
-        { "date": "2024-01-25", "type": "update", "description": "gpt-3.5-turbo-0125 with improved accuracy" },
-        { "date": "2025-01-01", "type": "deprecation", "description": "Deprecated — migrate to GPT-4o Mini" }
+        {
+          "date": "2023-03-01",
+          "type": "release",
+          "description": "GPT-3.5 Turbo launched"
+        },
+        {
+          "date": "2024-01-25",
+          "type": "update",
+          "description": "gpt-3.5-turbo-0125 with improved accuracy"
+        },
+        {
+          "date": "2025-01-01",
+          "type": "deprecation",
+          "description": "Deprecated — migrate to GPT-4o Mini"
+        }
       ]
     }
   ]

@@ -5,17 +5,94 @@
   "website": "https://ai.meta.com",
   "models": [
     {
+      "id": "muse-ember-1-1",
+      "name": "Muse Ember 1.1",
+      "status": "active",
+      "contextWindow": 1048576,
+      "releaseDate": "2026-12-08",
+      "description": "Lightweight proprietary Meta Superintelligence Labs subagent and coding model with flat 1M-context pricing",
+      "pricing": {
+        "input": 0.07,
+        "output": 0.35
+      },
+      "capabilities": [
+        "text",
+        "code",
+        "reasoning",
+        "function-calling"
+      ],
+      "changelog": [
+        {
+          "date": "2026-12-08",
+          "type": "release",
+          "description": "Meta Superintelligence Labs released Muse Ember 1.1 as a fast, low-cost proprietary subagent and coding model with a 1M context window"
+        },
+        {
+          "date": "2026-12-08",
+          "type": "pricing",
+          "description": "API pricing set at a flat $0.07 per 1M input tokens and $0.35 per 1M output tokens (cached input $0.002) across the full 1M context window, removing v1.0 long-prompt surcharges"
+        }
+      ]
+    },
+    {
+      "id": "muse-wonder",
+      "name": "Muse Wonder",
+      "status": "active",
+      "contextWindow": 1048576,
+      "releaseDate": "2026-10-12",
+      "description": "Meta Superintelligence Labs proprietary frontier reasoning and coding model with a 1M context window",
+      "pricing": {
+        "input": 4.0,
+        "output": 20.0
+      },
+      "capabilities": [
+        "text",
+        "vision",
+        "code",
+        "reasoning",
+        "function-calling"
+      ],
+      "changelog": [
+        {
+          "date": "2026-10-12",
+          "type": "release",
+          "description": "Meta Superintelligence Labs launched Muse Wonder as its proprietary frontier model with a 1M context window alongside the subscription-only Muse Wonder Full tier"
+        },
+        {
+          "date": "2026-10-12",
+          "type": "pricing",
+          "description": "Standard API pricing set at $4.00 per 1M input tokens and $20.00 per 1M output tokens; cached input $0.20 per 1M tokens"
+        }
+      ]
+    },
+    {
       "id": "llama-4-maverick",
       "name": "Llama 4 Maverick",
       "status": "active",
       "contextWindow": 1000000,
       "releaseDate": "2025-04-05",
       "description": "400B MoE model with 17 active experts, 1M native context",
-      "pricing": { "input": 0.00, "output": 0.00 },
-      "capabilities": ["text", "vision", "code", "multilingual"],
+      "pricing": {
+        "input": 0.0,
+        "output": 0.0
+      },
+      "capabilities": [
+        "text",
+        "vision",
+        "code",
+        "multilingual"
+      ],
       "changelog": [
-        { "date": "2025-04-05", "type": "release", "description": "Llama 4 Maverick released as open-source 400B MoE model" },
-        { "date": "2026-04-21", "type": "update", "description": "Meta confirmed Llama 4 Behemoth was still in training, leaving Maverick and Scout as the current released Llama 4 models" }
+        {
+          "date": "2025-04-05",
+          "type": "release",
+          "description": "Llama 4 Maverick released as open-source 400B MoE model"
+        },
+        {
+          "date": "2026-04-21",
+          "type": "update",
+          "description": "Meta confirmed Llama 4 Behemoth was still in training, leaving Maverick and Scout as the current released Llama 4 models"
+        }
       ]
     },
     {
@@ -25,10 +102,22 @@
       "contextWindow": 10000000,
       "releaseDate": "2025-04-05",
       "description": "109B MoE model with 10M context window, 16 active experts",
-      "pricing": { "input": 0.00, "output": 0.00 },
-      "capabilities": ["text", "vision", "code", "multilingual"],
+      "pricing": {
+        "input": 0.0,
+        "output": 0.0
+      },
+      "capabilities": [
+        "text",
+        "vision",
+        "code",
+        "multilingual"
+      ],
       "changelog": [
-        { "date": "2025-04-05", "type": "release", "description": "Llama 4 Scout launched with industry-leading 10M token context" }
+        {
+          "date": "2025-04-05",
+          "type": "release",
+          "description": "Llama 4 Scout launched with industry-leading 10M token context"
+        }
       ]
     },
     {
@@ -38,10 +127,21 @@
       "contextWindow": 128000,
       "releaseDate": "2024-12-06",
       "description": "70B model matching Llama 3.1 405B performance at fraction of compute",
-      "pricing": { "input": 0.00, "output": 0.00 },
-      "capabilities": ["text", "code", "multilingual"],
+      "pricing": {
+        "input": 0.0,
+        "output": 0.0
+      },
+      "capabilities": [
+        "text",
+        "code",
+        "multilingual"
+      ],
       "changelog": [
-        { "date": "2024-12-06", "type": "release", "description": "Llama 3.3 70B released, matching 405B quality at lower cost" }
+        {
+          "date": "2024-12-06",
+          "type": "release",
+          "description": "Llama 3.3 70B released, matching 405B quality at lower cost"
+        }
       ]
     },
     {
@@ -51,11 +151,27 @@
       "contextWindow": 128000,
       "releaseDate": "2024-07-23",
       "description": "First open-source model to rival GPT-4 class, available in 8B/70B/405B",
-      "pricing": { "input": 0.00, "output": 0.00 },
-      "capabilities": ["text", "code", "multilingual", "function-calling"],
+      "pricing": {
+        "input": 0.0,
+        "output": 0.0
+      },
+      "capabilities": [
+        "text",
+        "code",
+        "multilingual",
+        "function-calling"
+      ],
       "changelog": [
-        { "date": "2024-07-23", "type": "release", "description": "Llama 3.1 released in 8B, 70B, and 405B variants" },
-        { "date": "2024-09-01", "type": "update", "description": "Quantized and distilled variants released by community" }
+        {
+          "date": "2024-07-23",
+          "type": "release",
+          "description": "Llama 3.1 released in 8B, 70B, and 405B variants"
+        },
+        {
+          "date": "2024-09-01",
+          "type": "update",
+          "description": "Quantized and distilled variants released by community"
+        }
       ]
     },
     {
@@ -66,11 +182,24 @@
       "releaseDate": "2023-07-18",
       "deprecationDate": "2024-12-01",
       "description": "Legacy open-source model, replaced by Llama 3 series",
-      "pricing": { "input": 0.00, "output": 0.00 },
-      "capabilities": ["text"],
+      "pricing": {
+        "input": 0.0,
+        "output": 0.0
+      },
+      "capabilities": [
+        "text"
+      ],
       "changelog": [
-        { "date": "2023-07-18", "type": "release", "description": "Llama 2 released in 7B, 13B, and 70B variants" },
-        { "date": "2024-12-01", "type": "deprecation", "description": "Deprecated — migrate to Llama 3.x series" }
+        {
+          "date": "2023-07-18",
+          "type": "release",
+          "description": "Llama 2 released in 7B, 13B, and 70B variants"
+        },
+        {
+          "date": "2024-12-01",
+          "type": "deprecation",
+          "description": "Deprecated — migrate to Llama 3.x series"
+        }
       ]
     }
   ]

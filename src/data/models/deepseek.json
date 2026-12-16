@@ -11,11 +11,39 @@
       "contextWindow": 1000000,
       "releaseDate": "2026-09-10",
       "description": "Smallest model of DeepSeek's new architecture family with native multimodal visual understanding, served under the deepseek-flash API name",
-      "pricing": { "input": 0.30, "output": 1.20, "note": "Peak-hour rate; off-peak (weekends and outside 01:00-04:00 and 06:00-10:00 UTC weekdays) is 50% lower" },
-      "capabilities": ["text", "vision", "code", "reasoning", "function-calling"],
+      "pricing": {
+        "input": 0.3,
+        "output": 1.2,
+        "note": "Peak-hour rate; off-peak (weekends and outside 01:00-04:00 and 06:00-10:00 UTC weekdays) is 50% lower"
+      },
+      "capabilities": [
+        "text",
+        "vision",
+        "code",
+        "reasoning",
+        "function-calling"
+      ],
       "changelog": [
-        { "date": "2026-09-10", "type": "release", "description": "DeepSeek V4.1 Flash released with a 1M context window, up to 384K output, native vision, and support for both thinking and non-thinking modes; call it via the deepseek-flash model name" },
-        { "date": "2026-09-10", "type": "pricing", "description": "API pricing reduced to $0.30 per 1M input tokens and $1.20 per 1M output tokens at peak hours ($0.15 and $0.60 off-peak); cache hits $0.006 per 1M tokens" }
+        {
+          "date": "2026-09-10",
+          "type": "release",
+          "description": "DeepSeek V4.1 Flash released with a 1M context window, up to 384K output, native vision, and support for both thinking and non-thinking modes; call it via the deepseek-flash model name"
+        },
+        {
+          "date": "2026-09-10",
+          "type": "pricing",
+          "description": "API pricing reduced to $0.30 per 1M input tokens and $1.20 per 1M output tokens at peak hours ($0.15 and $0.60 off-peak); cache hits $0.006 per 1M tokens"
+        },
+        {
+          "date": "2026-10-17",
+          "type": "update",
+          "description": "DeepSeek-V4.1-Flash-1017 snapshot rolled out under the deepseek-flash API endpoint with improved reasoning and coding stability"
+        },
+        {
+          "date": "2026-12-14",
+          "type": "update",
+          "description": "DeepSeek-V4.1-Flash-1214 released as a drop-in upgrade under deepseek-flash (with MIT open weights on Hugging Face), adding parallel tool calling, faster end-to-end agent execution, and large benchmark gains (Terminal-Bench 4.1: 61.1 vs 39.2; OSWorld V2.1 offline: 83.3 vs 74.9; THU-ResearchMath: 65.7 vs 42.7) at unchanged API pricing"
+        }
       ]
     },
     {
@@ -25,11 +53,26 @@
       "contextWindow": 128000,
       "releaseDate": "2026-02-01",
       "description": "Latest DeepSeek V3 iteration with improved MoE architecture",
-      "pricing": { "input": 0.27, "output": 1.10 },
-      "capabilities": ["text", "code", "function-calling"],
+      "pricing": {
+        "input": 0.27,
+        "output": 1.1
+      },
+      "capabilities": [
+        "text",
+        "code",
+        "function-calling"
+      ],
       "changelog": [
-        { "date": "2026-02-01", "type": "release", "description": "DeepSeek V3.2 released with improved reasoning and efficiency" },
-        { "date": "2026-07-24", "type": "deprecation", "description": "The deepseek-chat and deepseek-reasoner API names were fully retired on July 24, 2026; use deepseek-flash or deepseek-v4-pro instead" }
+        {
+          "date": "2026-02-01",
+          "type": "release",
+          "description": "DeepSeek V3.2 released with improved reasoning and efficiency"
+        },
+        {
+          "date": "2026-07-24",
+          "type": "deprecation",
+          "description": "The deepseek-chat and deepseek-reasoner API names were fully retired on July 24, 2026; use deepseek-flash or deepseek-v4-pro instead"
+        }
       ],
       "deprecationDate": "2026-07-24"
     },
@@ -40,14 +83,43 @@
       "contextWindow": 1000000,
       "releaseDate": "2026-04-24",
       "description": "DeepSeek's next-generation general-purpose model with stronger reasoning, coding, and tool use",
-      "pricing": { "input": 1.32, "output": 3.96, "note": "Peak-hour rate; off-peak (weekends and outside 01:00-04:00 and 06:00-10:00 UTC weekdays) is 50% lower" },
-      "capabilities": ["text", "code", "reasoning", "function-calling"],
+      "pricing": {
+        "input": 1.32,
+        "output": 3.96,
+        "note": "Peak-hour rate; off-peak (weekends and outside 01:00-04:00 and 06:00-10:00 UTC weekdays) is 50% lower"
+      },
+      "capabilities": [
+        "text",
+        "code",
+        "reasoning",
+        "function-calling"
+      ],
       "changelog": [
-        { "date": "2026-04-24", "type": "release", "description": "DeepSeek V4 Pro released for API access with stronger reasoning, coding, and tool-use performance" },
-        { "date": "2026-04-24", "type": "pricing", "description": "Promotional API pricing listed at $0.50 per 1M input tokens and $1.50 per 1M output tokens" },
-        { "date": "2026-08-13", "type": "update", "description": "DeepSeek V4 Pro reached general availability as build 0813 with 1.6T total / 49B active parameters, 1M context, up to 384K output, low/high/max thinking effort, and native Responses API support" },
-        { "date": "2026-08-13", "type": "pricing", "description": "Peak/off-peak API pricing introduced from August 16, 2026: $1.32 per 1M input tokens and $3.96 per 1M output tokens at peak hours, half that off-peak" },
-        { "date": "2026-09-10", "type": "update", "description": "Planned routing of V4 Pro requests to V4.1 Flash after September 14, 2026 was reversed; V4 Pro remains on the API with unchanged billing" }
+        {
+          "date": "2026-04-24",
+          "type": "release",
+          "description": "DeepSeek V4 Pro released for API access with stronger reasoning, coding, and tool-use performance"
+        },
+        {
+          "date": "2026-04-24",
+          "type": "pricing",
+          "description": "Promotional API pricing listed at $0.50 per 1M input tokens and $1.50 per 1M output tokens"
+        },
+        {
+          "date": "2026-08-13",
+          "type": "update",
+          "description": "DeepSeek V4 Pro reached general availability as build 0813 with 1.6T total / 49B active parameters, 1M context, up to 384K output, low/high/max thinking effort, and native Responses API support"
+        },
+        {
+          "date": "2026-08-13",
+          "type": "pricing",
+          "description": "Peak/off-peak API pricing introduced from August 16, 2026: $1.32 per 1M input tokens and $3.96 per 1M output tokens at peak hours, half that off-peak"
+        },
+        {
+          "date": "2026-09-10",
+          "type": "update",
+          "description": "Planned routing of V4 Pro requests to V4.1 Flash after September 14, 2026 was reversed; V4 Pro remains on the API with unchanged billing"
+        }
       ]
     },
     {
@@ -57,16 +129,51 @@
       "contextWindow": 1000000,
       "releaseDate": "2026-04-24",
       "description": "Lower-latency DeepSeek V4 model for high-throughput chat, coding, and agent workloads; retired in favor of V4.1 Flash",
-      "pricing": { "input": 0.14, "output": 0.28 },
-      "capabilities": ["text", "code", "function-calling"],
+      "pricing": {
+        "input": 0.14,
+        "output": 0.28
+      },
+      "capabilities": [
+        "text",
+        "code",
+        "function-calling"
+      ],
       "changelog": [
-        { "date": "2026-04-24", "type": "release", "description": "DeepSeek V4 Flash released alongside V4 Pro for faster and lower-cost API workloads" },
-        { "date": "2026-04-24", "type": "pricing", "description": "Pricing set at $0.14 per 1M input tokens and $0.28 per 1M output tokens" },
-        { "date": "2026-05-15", "type": "deprecation", "description": "DeepSeek scheduled deepseek-chat and deepseek-reasoner compatibility aliases for retirement on June 15, 2026" },
-        { "date": "2026-07-24", "type": "deprecation", "description": "Legacy deepseek-chat and deepseek-reasoner API names, which had pointed to V4 Flash, were discontinued on July 24, 2026" },
-        { "date": "2026-07-31", "type": "update", "description": "DeepSeek V4 Flash official release (build 0731) entered public beta with open weights under the MIT license, re-post-trained on the same architecture with much stronger agent benchmarks" },
-        { "date": "2026-08-21", "type": "update", "description": "Experimental multimodal variant DeepSeek-V4-Flash-Vision-Exp released on the API" },
-        { "date": "2026-09-10", "type": "deprecation", "description": "V4 Flash and V4 Flash Vision Exp retired on September 10, 2026; the deepseek-v4-flash and deepseek-v4-flash-vision-exp names are temporarily routed to V4.1 Flash" }
+        {
+          "date": "2026-04-24",
+          "type": "release",
+          "description": "DeepSeek V4 Flash released alongside V4 Pro for faster and lower-cost API workloads"
+        },
+        {
+          "date": "2026-04-24",
+          "type": "pricing",
+          "description": "Pricing set at $0.14 per 1M input tokens and $0.28 per 1M output tokens"
+        },
+        {
+          "date": "2026-05-15",
+          "type": "deprecation",
+          "description": "DeepSeek scheduled deepseek-chat and deepseek-reasoner compatibility aliases for retirement on June 15, 2026"
+        },
+        {
+          "date": "2026-07-24",
+          "type": "deprecation",
+          "description": "Legacy deepseek-chat and deepseek-reasoner API names, which had pointed to V4 Flash, were discontinued on July 24, 2026"
+        },
+        {
+          "date": "2026-07-31",
+          "type": "update",
+          "description": "DeepSeek V4 Flash official release (build 0731) entered public beta with open weights under the MIT license, re-post-trained on the same architecture with much stronger agent benchmarks"
+        },
+        {
+          "date": "2026-08-21",
+          "type": "update",
+          "description": "Experimental multimodal variant DeepSeek-V4-Flash-Vision-Exp released on the API"
+        },
+        {
+          "date": "2026-09-10",
+          "type": "deprecation",
+          "description": "V4 Flash and V4 Flash Vision Exp retired on September 10, 2026; the deepseek-v4-flash and deepseek-v4-flash-vision-exp names are temporarily routed to V4.1 Flash"
+        }
       ],
       "deprecationDate": "2026-09-10"
     },
@@ -77,10 +184,21 @@
       "contextWindow": 128000,
       "releaseDate": "2025-09-15",
       "description": "Enhanced V3 with better instruction following and reduced hallucinations",
-      "pricing": { "input": 0.27, "output": 1.10 },
-      "capabilities": ["text", "code", "function-calling"],
+      "pricing": {
+        "input": 0.27,
+        "output": 1.1
+      },
+      "capabilities": [
+        "text",
+        "code",
+        "function-calling"
+      ],
       "changelog": [
-        { "date": "2025-09-15", "type": "release", "description": "DeepSeek V3.1 released with improved instruction following" }
+        {
+          "date": "2025-09-15",
+          "type": "release",
+          "description": "DeepSeek V3.1 released with improved instruction following"
+        }
       ]
     },
     {
@@ -90,11 +208,26 @@
       "contextWindow": 128000,
       "releaseDate": "2025-01-20",
       "description": "671B MoE model trained for $5.6M, competing with GPT-4 class models",
-      "pricing": { "input": 0.27, "output": 1.10 },
-      "capabilities": ["text", "code", "function-calling"],
+      "pricing": {
+        "input": 0.27,
+        "output": 1.1
+      },
+      "capabilities": [
+        "text",
+        "code",
+        "function-calling"
+      ],
       "changelog": [
-        { "date": "2024-12-26", "type": "release", "description": "DeepSeek V3 launched, trained for just $5.6M" },
-        { "date": "2025-01-20", "type": "update", "description": "V3 API generally available with 128K context" }
+        {
+          "date": "2024-12-26",
+          "type": "release",
+          "description": "DeepSeek V3 launched, trained for just $5.6M"
+        },
+        {
+          "date": "2025-01-20",
+          "type": "update",
+          "description": "V3 API generally available with 128K context"
+        }
       ]
     },
     {
@@ -104,11 +237,26 @@
       "contextWindow": 128000,
       "releaseDate": "2025-01-20",
       "description": "Open-source reasoning model competitive with o1 at fraction of the cost",
-      "pricing": { "input": 0.55, "output": 2.19 },
-      "capabilities": ["text", "reasoning", "code"],
+      "pricing": {
+        "input": 0.55,
+        "output": 2.19
+      },
+      "capabilities": [
+        "text",
+        "reasoning",
+        "code"
+      ],
       "changelog": [
-        { "date": "2025-01-20", "type": "release", "description": "DeepSeek R1 released as open-source reasoning model, rivaling o1" },
-        { "date": "2025-02-15", "type": "update", "description": "R1 API pricing reduced significantly" }
+        {
+          "date": "2025-01-20",
+          "type": "release",
+          "description": "DeepSeek R1 released as open-source reasoning model, rivaling o1"
+        },
+        {
+          "date": "2025-02-15",
+          "type": "update",
+          "description": "R1 API pricing reduced significantly"
+        }
       ]
     },
     {
@@ -118,10 +266,21 @@
       "contextWindow": 128000,
       "releaseDate": "2025-05-28",
       "description": "Updated R1 with improved math and coding performance",
-      "pricing": { "input": 0.55, "output": 2.19 },
-      "capabilities": ["text", "reasoning", "code"],
+      "pricing": {
+        "input": 0.55,
+        "output": 2.19
+      },
+      "capabilities": [
+        "text",
+        "reasoning",
+        "code"
+      ],
       "changelog": [
-        { "date": "2025-05-28", "type": "release", "description": "R1-0528 released with significant improvements in math reasoning" }
+        {
+          "date": "2025-05-28",
+          "type": "release",
+          "description": "R1-0528 released with significant improvements in math reasoning"
+        }
       ]
     }
   ]

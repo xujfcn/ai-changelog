@@ -5,19 +5,179 @@
   "website": "https://ai.google.dev",
   "models": [
     {
+      "id": "gemini-4-neon",
+      "name": "Gemini 4 Neon",
+      "status": "active",
+      "contextWindow": 1000000,
+      "releaseDate": "2026-11-18",
+      "description": "Balanced mid-tier Gemini 4 model positioned between Hydrogen and Carbon for orchestration, coding, and multimodal reasoning",
+      "pricing": {
+        "input": 3.0,
+        "output": 15.0
+      },
+      "capabilities": [
+        "text",
+        "vision",
+        "audio",
+        "video",
+        "code",
+        "reasoning",
+        "function-calling"
+      ],
+      "changelog": [
+        {
+          "date": "2026-11-18",
+          "type": "release",
+          "description": "Gemini 4 Neon released as the balanced mid-tier model in Google's element-named Gemini 4 family with a 1M context window"
+        },
+        {
+          "date": "2026-11-18",
+          "type": "pricing",
+          "description": "Standard API pricing set at $3.00 per 1M input tokens and $15.00 per 1M output tokens; cached input $0.15 per 1M tokens"
+        }
+      ]
+    },
+    {
+      "id": "gemini-4-hydrogen",
+      "name": "Gemini 4 Hydrogen",
+      "status": "active",
+      "contextWindow": 1000000,
+      "releaseDate": "2026-11-12",
+      "description": "High-speed, lowest-cost Gemini 4 model built for everyday tasks and high-volume agentic workflows",
+      "pricing": {
+        "input": 1.5,
+        "output": 7.5
+      },
+      "capabilities": [
+        "text",
+        "vision",
+        "audio",
+        "video",
+        "code",
+        "reasoning",
+        "function-calling"
+      ],
+      "changelog": [
+        {
+          "date": "2026-11-12",
+          "type": "release",
+          "description": "Gemini 4 Hydrogen released for fast everyday tasks and high-volume workflows with a 1M context window"
+        },
+        {
+          "date": "2026-11-12",
+          "type": "pricing",
+          "description": "Standard API pricing set at $1.50 per 1M input tokens and $7.50 per 1M output tokens; cached input $0.075 per 1M tokens"
+        }
+      ]
+    },
+    {
+      "id": "gemini-4-carbon",
+      "name": "Gemini 4 Carbon",
+      "status": "active",
+      "contextWindow": 1000000,
+      "releaseDate": "2026-11-10",
+      "description": "Google's flagship heavy frontier reasoning model for complex coding, scientific analysis, and long-horizon tasks",
+      "pricing": {
+        "input": 4.0,
+        "output": 20.0
+      },
+      "capabilities": [
+        "text",
+        "vision",
+        "audio",
+        "video",
+        "code",
+        "reasoning",
+        "function-calling"
+      ],
+      "changelog": [
+        {
+          "date": "2026-11-10",
+          "type": "release",
+          "description": "Gemini 4 Carbon released as Google's flagship heavy reasoning model with a 1M context window"
+        },
+        {
+          "date": "2026-11-10",
+          "type": "pricing",
+          "description": "Standard API pricing set at $4.00 per 1M input tokens and $20.00 per 1M output tokens; cached input $0.20 per 1M tokens"
+        }
+      ]
+    },
+    {
+      "id": "gemini-4-argon",
+      "name": "Gemini 4 Argon",
+      "status": "active",
+      "contextWindow": 1000000,
+      "releaseDate": "2026-10-13",
+      "description": "First model in Google's element-named Gemini 4 generation, rolled out for early API and specialized workflows",
+      "pricing": {
+        "input": 4.0,
+        "output": 20.0
+      },
+      "capabilities": [
+        "text",
+        "vision",
+        "audio",
+        "video",
+        "code",
+        "reasoning",
+        "function-calling"
+      ],
+      "changelog": [
+        {
+          "date": "2026-10-13",
+          "type": "release",
+          "description": "Gemini 4 Argon launched as the initial model in the Gemini 4 generation with a 1M context window"
+        },
+        {
+          "date": "2026-10-13",
+          "type": "pricing",
+          "description": "Standard API pricing set at $4.00 per 1M input tokens and $20.00 per 1M output tokens; cached input $0.20 per 1M tokens"
+        }
+      ]
+    },
+    {
       "id": "gemini-3-8-flash",
       "name": "Gemini 3.8 Flash",
       "status": "active",
       "contextWindow": 1000000,
       "releaseDate": "2026-09-02",
       "description": "Google's most intelligent Flash model, engineered for long-horizon software engineering, autonomous agents, and complex enterprise workflows",
-      "pricing": { "input": 0.75, "output": 3.75, "note": "Introductory rate through December 31, 2026" },
-      "capabilities": ["text", "vision", "audio", "video", "code", "reasoning", "function-calling"],
+      "pricing": {
+        "input": 0.75,
+        "output": 3.75,
+        "note": "Introductory rate through December 31, 2026"
+      },
+      "capabilities": [
+        "text",
+        "vision",
+        "audio",
+        "video",
+        "code",
+        "reasoning",
+        "function-calling"
+      ],
       "changelog": [
-        { "date": "2026-09-02", "type": "release", "description": "Gemini 3.8 Flash released to general availability in the Gemini API as the recommended model for new projects" },
-        { "date": "2026-09-02", "type": "pricing", "description": "API pricing set at $0.75 per 1M input tokens and $3.75 per 1M output tokens through December 31, 2026, rising to $1.50 and $7.50 from January 1, 2027" },
-        { "date": "2026-09-15", "type": "update", "description": "Gemini 3.8 Live and Gemini 3.8 Live Extended Thinking audio-to-audio models released for the Live API" },
-        { "date": "2026-09-22", "type": "update", "description": "Gemini 3.8 Flash TTS and Gemini 3.8 Flash-Lite TTS released to general availability with voice design, voice replication, and a Voices endpoint" }
+        {
+          "date": "2026-09-02",
+          "type": "release",
+          "description": "Gemini 3.8 Flash released to general availability in the Gemini API as the recommended model for new projects"
+        },
+        {
+          "date": "2026-09-02",
+          "type": "pricing",
+          "description": "API pricing set at $0.75 per 1M input tokens and $3.75 per 1M output tokens through December 31, 2026, rising to $1.50 and $7.50 from January 1, 2027"
+        },
+        {
+          "date": "2026-09-15",
+          "type": "update",
+          "description": "Gemini 3.8 Live and Gemini 3.8 Live Extended Thinking audio-to-audio models released for the Live API"
+        },
+        {
+          "date": "2026-09-22",
+          "type": "update",
+          "description": "Gemini 3.8 Flash TTS and Gemini 3.8 Flash-Lite TTS released to general availability with voice design, voice replication, and a Voices endpoint"
+        }
       ]
     },
     {
@@ -27,12 +187,36 @@
       "contextWindow": 1000000,
       "releaseDate": "2026-08-13",
       "description": "High-speed Flash model built for everyday coding, agentic tool use, and reliable multi-step execution",
-      "pricing": { "input": 0.75, "output": 3.75, "note": "Introductory rate through December 31, 2026" },
-      "capabilities": ["text", "vision", "audio", "video", "code", "reasoning", "function-calling"],
+      "pricing": {
+        "input": 0.75,
+        "output": 3.75,
+        "note": "Introductory rate through December 31, 2026"
+      },
+      "capabilities": [
+        "text",
+        "vision",
+        "audio",
+        "video",
+        "code",
+        "reasoning",
+        "function-calling"
+      ],
       "changelog": [
-        { "date": "2026-08-13", "type": "release", "description": "Gemini 3.7 Flash released to general availability with substantial improvements in software engineering, web development, and agentic workflows" },
-        { "date": "2026-08-13", "type": "pricing", "description": "Introductory API pricing set at $0.75 per 1M input tokens and $3.75 per 1M output tokens through December 31, 2026" },
-        { "date": "2026-09-01", "type": "update", "description": "Agentic video understanding added for Gemini 3.7 Flash, 3.6 Flash, and 3.5 Flash-Lite, using up to 88% fewer tokens on long-form video" }
+        {
+          "date": "2026-08-13",
+          "type": "release",
+          "description": "Gemini 3.7 Flash released to general availability with substantial improvements in software engineering, web development, and agentic workflows"
+        },
+        {
+          "date": "2026-08-13",
+          "type": "pricing",
+          "description": "Introductory API pricing set at $0.75 per 1M input tokens and $3.75 per 1M output tokens through December 31, 2026"
+        },
+        {
+          "date": "2026-09-01",
+          "type": "update",
+          "description": "Agentic video understanding added for Gemini 3.7 Flash, 3.6 Flash, and 3.5 Flash-Lite, using up to 88% fewer tokens on long-form video"
+        }
       ]
     },
     {
@@ -42,12 +226,36 @@
       "contextWindow": 1000000,
       "releaseDate": "2026-07-21",
       "description": "Flash model with improved token efficiency and code/agentic planning at a lower price point than Gemini 3.5 Flash",
-      "pricing": { "input": 0.75, "output": 3.75, "note": "Introductory rate through December 31, 2026" },
-      "capabilities": ["text", "vision", "audio", "video", "code", "reasoning", "function-calling"],
+      "pricing": {
+        "input": 0.75,
+        "output": 3.75,
+        "note": "Introductory rate through December 31, 2026"
+      },
+      "capabilities": [
+        "text",
+        "vision",
+        "audio",
+        "video",
+        "code",
+        "reasoning",
+        "function-calling"
+      ],
       "changelog": [
-        { "date": "2026-07-21", "type": "release", "description": "Gemini 3.6 Flash released to general availability, addressing developer feedback on output verbosity" },
-        { "date": "2026-07-21", "type": "pricing", "description": "API pricing set at $0.75 per 1M input tokens and $3.75 per 1M output tokens through December 31, 2026, half the price of Gemini 3.5 Flash" },
-        { "date": "2026-07-21", "type": "update", "description": "The temperature, top_p, and top_k sampling parameters were deprecated for the latest Gemini models" }
+        {
+          "date": "2026-07-21",
+          "type": "release",
+          "description": "Gemini 3.6 Flash released to general availability, addressing developer feedback on output verbosity"
+        },
+        {
+          "date": "2026-07-21",
+          "type": "pricing",
+          "description": "API pricing set at $0.75 per 1M input tokens and $3.75 per 1M output tokens through December 31, 2026, half the price of Gemini 3.5 Flash"
+        },
+        {
+          "date": "2026-07-21",
+          "type": "update",
+          "description": "The temperature, top_p, and top_k sampling parameters were deprecated for the latest Gemini models"
+        }
       ]
     },
     {
@@ -57,11 +265,29 @@
       "contextWindow": 1000000,
       "releaseDate": "2026-07-21",
       "description": "Low-latency, cost-efficient model optimized for high-volume agentic subtasks, translation, and simple data processing",
-      "pricing": { "input": 0.30, "output": 2.50 },
-      "capabilities": ["text", "vision", "audio", "video", "code", "function-calling"],
+      "pricing": {
+        "input": 0.3,
+        "output": 2.5
+      },
+      "capabilities": [
+        "text",
+        "vision",
+        "audio",
+        "video",
+        "code",
+        "function-calling"
+      ],
       "changelog": [
-        { "date": "2026-07-21", "type": "release", "description": "Gemini 3.5 Flash-Lite released to general availability as a high-volume subagent option" },
-        { "date": "2026-07-21", "type": "pricing", "description": "API pricing set at $0.30 per 1M input tokens and $2.50 per 1M output tokens" }
+        {
+          "date": "2026-07-21",
+          "type": "release",
+          "description": "Gemini 3.5 Flash-Lite released to general availability as a high-volume subagent option"
+        },
+        {
+          "date": "2026-07-21",
+          "type": "pricing",
+          "description": "API pricing set at $0.30 per 1M input tokens and $2.50 per 1M output tokens"
+        }
       ]
     },
     {
@@ -71,13 +297,40 @@
       "contextWindow": 1000000,
       "releaseDate": "2026-05-14",
       "description": "Earlier Flash model built for speed and foundational performance across routine, high-throughput workloads",
-      "pricing": { "input": 1.50, "output": 9.00 },
-      "capabilities": ["text", "vision", "audio", "video", "code", "reasoning", "function-calling"],
+      "pricing": {
+        "input": 1.5,
+        "output": 9.0
+      },
+      "capabilities": [
+        "text",
+        "vision",
+        "audio",
+        "video",
+        "code",
+        "reasoning",
+        "function-calling"
+      ],
       "changelog": [
-        { "date": "2026-05-14", "type": "release", "description": "Gemini 3.5 Flash released for Gemini API and Vertex AI with updated multimodal and reasoning performance" },
-        { "date": "2026-05-14", "type": "pricing", "description": "API pricing listed at $1.50 per 1M input tokens and $9.00 per 1M output tokens" },
-        { "date": "2026-06-24", "type": "update", "description": "Computer Use tool launched in public preview for Gemini 3.5 Flash with browser, mobile, and desktop environments" },
-        { "date": "2026-07-21", "type": "update", "description": "Google confirmed Gemini 3.5 Pro is still not ready and said it has started pretraining Gemini 4 as its next flagship" }
+        {
+          "date": "2026-05-14",
+          "type": "release",
+          "description": "Gemini 3.5 Flash released for Gemini API and Vertex AI with updated multimodal and reasoning performance"
+        },
+        {
+          "date": "2026-05-14",
+          "type": "pricing",
+          "description": "API pricing listed at $1.50 per 1M input tokens and $9.00 per 1M output tokens"
+        },
+        {
+          "date": "2026-06-24",
+          "type": "update",
+          "description": "Computer Use tool launched in public preview for Gemini 3.5 Flash with browser, mobile, and desktop environments"
+        },
+        {
+          "date": "2026-07-21",
+          "type": "update",
+          "description": "Google confirmed Gemini 3.5 Pro is still not ready and said it has started pretraining Gemini 4 as its next flagship"
+        }
       ]
     },
     {
@@ -87,10 +340,24 @@
       "contextWindow": 2000000,
       "releaseDate": "2026-02-20",
       "description": "Most advanced Gemini model with 2M context window",
-      "pricing": { "input": 1.25, "output": 5.00 },
-      "capabilities": ["text", "vision", "audio", "video", "code", "function-calling"],
+      "pricing": {
+        "input": 1.25,
+        "output": 5.0
+      },
+      "capabilities": [
+        "text",
+        "vision",
+        "audio",
+        "video",
+        "code",
+        "function-calling"
+      ],
       "changelog": [
-        { "date": "2026-02-20", "type": "release", "description": "Gemini 3.1 Pro released with 2M context and enhanced reasoning" }
+        {
+          "date": "2026-02-20",
+          "type": "release",
+          "description": "Gemini 3.1 Pro released with 2M context and enhanced reasoning"
+        }
       ]
     },
     {
@@ -100,10 +367,24 @@
       "contextWindow": 2000000,
       "releaseDate": "2025-12-01",
       "description": "Major Gemini update with improved multimodal understanding",
-      "pricing": { "input": 1.25, "output": 5.00 },
-      "capabilities": ["text", "vision", "audio", "video", "code", "function-calling"],
+      "pricing": {
+        "input": 1.25,
+        "output": 5.0
+      },
+      "capabilities": [
+        "text",
+        "vision",
+        "audio",
+        "video",
+        "code",
+        "function-calling"
+      ],
       "changelog": [
-        { "date": "2025-12-01", "type": "release", "description": "Gemini 3 Pro launched with breakthrough multimodal capabilities" }
+        {
+          "date": "2025-12-01",
+          "type": "release",
+          "description": "Gemini 3 Pro launched with breakthrough multimodal capabilities"
+        }
       ]
     },
     {
@@ -113,10 +394,23 @@
       "contextWindow": 1000000,
       "releaseDate": "2026-03-18",
       "description": "Lowest-latency Gemini 3.1 model for high-volume text, vision, and extraction workloads",
-      "pricing": { "input": 0.035, "output": 0.14 },
-      "capabilities": ["text", "vision", "audio", "code", "function-calling"],
+      "pricing": {
+        "input": 0.035,
+        "output": 0.14
+      },
+      "capabilities": [
+        "text",
+        "vision",
+        "audio",
+        "code",
+        "function-calling"
+      ],
       "changelog": [
-        { "date": "2026-03-18", "type": "release", "description": "Gemini 3.1 Flash-Lite released for cost-sensitive, low-latency Gemini workloads" }
+        {
+          "date": "2026-03-18",
+          "type": "release",
+          "description": "Gemini 3.1 Flash-Lite released for cost-sensitive, low-latency Gemini workloads"
+        }
       ]
     },
     {
@@ -126,10 +420,24 @@
       "contextWindow": 1000000,
       "releaseDate": "2026-03-27",
       "description": "Realtime Gemini 3.1 Flash variant for low-latency voice and multimodal interaction",
-      "pricing": { "input": null, "output": null, "note": "Live API pricing varies by modality" },
-      "capabilities": ["text", "vision", "audio", "realtime", "function-calling"],
+      "pricing": {
+        "input": null,
+        "output": null,
+        "note": "Live API pricing varies by modality"
+      },
+      "capabilities": [
+        "text",
+        "vision",
+        "audio",
+        "realtime",
+        "function-calling"
+      ],
       "changelog": [
-        { "date": "2026-03-27", "type": "release", "description": "Gemini 3.1 Flash Live introduced for realtime audio and multimodal sessions" }
+        {
+          "date": "2026-03-27",
+          "type": "release",
+          "description": "Gemini 3.1 Flash Live introduced for realtime audio and multimodal sessions"
+        }
       ]
     },
     {
@@ -139,10 +447,22 @@
       "contextWindow": 8192,
       "releaseDate": "2026-04-22",
       "description": "Updated Gemini embedding model for retrieval, semantic search, clustering, and classification",
-      "pricing": { "input": 0.10, "output": 0.00 },
-      "capabilities": ["embeddings", "text", "retrieval", "classification"],
+      "pricing": {
+        "input": 0.1,
+        "output": 0.0
+      },
+      "capabilities": [
+        "embeddings",
+        "text",
+        "retrieval",
+        "classification"
+      ],
       "changelog": [
-        { "date": "2026-04-22", "type": "release", "description": "Gemini Embedding 2 made generally available for text embedding workloads" }
+        {
+          "date": "2026-04-22",
+          "type": "release",
+          "description": "Gemini Embedding 2 made generally available for text embedding workloads"
+        }
       ]
     },
     {
@@ -152,10 +472,23 @@
       "contextWindow": 1000000,
       "releaseDate": "2025-12-01",
       "description": "Fast and efficient Gemini model for high-throughput workloads",
-      "pricing": { "input": 0.075, "output": 0.30 },
-      "capabilities": ["text", "vision", "audio", "code", "function-calling"],
+      "pricing": {
+        "input": 0.075,
+        "output": 0.3
+      },
+      "capabilities": [
+        "text",
+        "vision",
+        "audio",
+        "code",
+        "function-calling"
+      ],
       "changelog": [
-        { "date": "2025-12-01", "type": "release", "description": "Gemini 3 Flash released with significantly improved speed" }
+        {
+          "date": "2025-12-01",
+          "type": "release",
+          "description": "Gemini 3 Flash released with significantly improved speed"
+        }
       ]
     },
     {
@@ -165,12 +498,35 @@
       "contextWindow": 1000000,
       "releaseDate": "2025-03-25",
       "description": "Enhanced Gemini Pro with thinking capabilities and long context",
-      "pricing": { "input": 1.25, "output": 10.00 },
-      "capabilities": ["text", "vision", "audio", "video", "code", "thinking", "function-calling"],
+      "pricing": {
+        "input": 1.25,
+        "output": 10.0
+      },
+      "capabilities": [
+        "text",
+        "vision",
+        "audio",
+        "video",
+        "code",
+        "thinking",
+        "function-calling"
+      ],
       "changelog": [
-        { "date": "2025-03-25", "type": "release", "description": "Gemini 2.5 Pro launched with built-in thinking capability" },
-        { "date": "2025-06-01", "type": "update", "description": "Updated to gemini-2.5-pro-preview-06-05 with improved performance" },
-        { "date": "2026-09-18", "type": "update", "description": "Access to Gemini 2.5 models limited to users who have actively used them before; not deprecated and still served through the API" }
+        {
+          "date": "2025-03-25",
+          "type": "release",
+          "description": "Gemini 2.5 Pro launched with built-in thinking capability"
+        },
+        {
+          "date": "2025-06-01",
+          "type": "update",
+          "description": "Updated to gemini-2.5-pro-preview-06-05 with improved performance"
+        },
+        {
+          "date": "2026-09-18",
+          "type": "update",
+          "description": "Access to Gemini 2.5 models limited to users who have actively used them before; not deprecated and still served through the API"
+        }
       ]
     },
     {
@@ -180,11 +536,29 @@
       "contextWindow": 1000000,
       "releaseDate": "2025-04-17",
       "description": "Fast thinking model with excellent price-performance ratio",
-      "pricing": { "input": 0.15, "output": 0.60 },
-      "capabilities": ["text", "vision", "audio", "code", "thinking", "function-calling"],
+      "pricing": {
+        "input": 0.15,
+        "output": 0.6
+      },
+      "capabilities": [
+        "text",
+        "vision",
+        "audio",
+        "code",
+        "thinking",
+        "function-calling"
+      ],
       "changelog": [
-        { "date": "2025-04-17", "type": "release", "description": "Gemini 2.5 Flash released with thinking capabilities at Flash pricing" },
-        { "date": "2026-09-18", "type": "update", "description": "Access to Gemini 2.5 models limited to users who have actively used them before; not deprecated and still served through the API" }
+        {
+          "date": "2025-04-17",
+          "type": "release",
+          "description": "Gemini 2.5 Flash released with thinking capabilities at Flash pricing"
+        },
+        {
+          "date": "2026-09-18",
+          "type": "update",
+          "description": "Access to Gemini 2.5 models limited to users who have actively used them before; not deprecated and still served through the API"
+        }
       ]
     },
     {
@@ -194,12 +568,33 @@
       "contextWindow": 1000000,
       "releaseDate": "2025-02-05",
       "description": "Fast multimodal model with native tool use and agentic capabilities",
-      "pricing": { "input": 0.10, "output": 0.40 },
-      "capabilities": ["text", "vision", "audio", "code", "function-calling"],
+      "pricing": {
+        "input": 0.1,
+        "output": 0.4
+      },
+      "capabilities": [
+        "text",
+        "vision",
+        "audio",
+        "code",
+        "function-calling"
+      ],
       "changelog": [
-        { "date": "2024-12-11", "type": "release", "description": "Gemini 2.0 Flash experimental released" },
-        { "date": "2025-02-05", "type": "update", "description": "Gemini 2.0 Flash GA with stable API" },
-        { "date": "2026-06-01", "type": "deprecation", "description": "gemini-2.0-flash and gemini-2.0-flash-lite were shut down on June 1, 2026; Google recommends gemini-3.5-flash or gemini-3.1-flash-lite instead" }
+        {
+          "date": "2024-12-11",
+          "type": "release",
+          "description": "Gemini 2.0 Flash experimental released"
+        },
+        {
+          "date": "2025-02-05",
+          "type": "update",
+          "description": "Gemini 2.0 Flash GA with stable API"
+        },
+        {
+          "date": "2026-06-01",
+          "type": "deprecation",
+          "description": "gemini-2.0-flash and gemini-2.0-flash-lite were shut down on June 1, 2026; Google recommends gemini-3.5-flash or gemini-3.1-flash-lite instead"
+        }
       ],
       "deprecationDate": "2026-06-01"
     },
@@ -211,12 +606,33 @@
       "releaseDate": "2024-02-15",
       "deprecationDate": "2025-09-01",
       "description": "Former flagship with pioneering 2M context window",
-      "pricing": { "input": 1.25, "output": 5.00 },
-      "capabilities": ["text", "vision", "audio", "video", "code"],
+      "pricing": {
+        "input": 1.25,
+        "output": 5.0
+      },
+      "capabilities": [
+        "text",
+        "vision",
+        "audio",
+        "video",
+        "code"
+      ],
       "changelog": [
-        { "date": "2024-02-15", "type": "release", "description": "Gemini 1.5 Pro launched with revolutionary 1M context window" },
-        { "date": "2024-09-24", "type": "update", "description": "Context window expanded to 2M tokens" },
-        { "date": "2025-09-01", "type": "deprecation", "description": "Deprecated in favor of Gemini 2.5+ series" }
+        {
+          "date": "2024-02-15",
+          "type": "release",
+          "description": "Gemini 1.5 Pro launched with revolutionary 1M context window"
+        },
+        {
+          "date": "2024-09-24",
+          "type": "update",
+          "description": "Context window expanded to 2M tokens"
+        },
+        {
+          "date": "2025-09-01",
+          "type": "deprecation",
+          "description": "Deprecated in favor of Gemini 2.5+ series"
+        }
       ]
     },
     {
@@ -227,11 +643,25 @@
       "releaseDate": "2023-12-06",
       "deprecationDate": "2025-02-15",
       "description": "First Gemini model, replaced by Gemini 1.5 and 2.0 series",
-      "pricing": { "input": 0.50, "output": 1.50 },
-      "capabilities": ["text", "vision"],
+      "pricing": {
+        "input": 0.5,
+        "output": 1.5
+      },
+      "capabilities": [
+        "text",
+        "vision"
+      ],
       "changelog": [
-        { "date": "2023-12-06", "type": "release", "description": "Gemini 1.0 launched in Ultra, Pro, and Nano variants" },
-        { "date": "2025-02-15", "type": "deprecation", "description": "All Gemini 1.0 models deprecated" }
+        {
+          "date": "2023-12-06",
+          "type": "release",
+          "description": "Gemini 1.0 launched in Ultra, Pro, and Nano variants"
+        },
+        {
+          "date": "2025-02-15",
+          "type": "deprecation",
+          "description": "All Gemini 1.0 models deprecated"
+        }
       ]
     }
   ]
