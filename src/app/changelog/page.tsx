@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getAllChangelog, getAllProviders } from "@/lib/data";
 import { FilterableTimeline } from "@/components/filterable-timeline";
 import { ModelPositioningTimeline } from "@/components/model-positioning-timeline";
+import { NewsletterDigest } from "@/components/newsletter-digest";
 import { buildPositionedModels } from "@/lib/model-timeline";
 import { LocalizedShell } from "@/components/localized-shell";
 import { defaultLocale, getDictionary, getLocalizedPath, Locale } from "@/lib/i18n";
@@ -70,6 +71,10 @@ export function ChangelogPageContent({ locale = defaultLocale }: { locale?: Loca
         maxModels={12}
         campaign="changelog_positioning_map"
       />
+
+      <div className="my-8">
+        <NewsletterDigest locale={locale} source="changelog_digest" />
+      </div>
 
       <FilterableTimeline entries={allChanges} locale={locale} />
     </div>

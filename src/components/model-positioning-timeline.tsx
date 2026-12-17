@@ -12,7 +12,7 @@ import {
   type PositionedModel,
   type PositioningTier,
 } from "@/lib/model-timeline";
-import { crazyrouterLink } from "@/lib/crazyrouter";
+import { apiText, crazyrouterLink, crazyrouterToolLink } from "@/lib/crazyrouter";
 import { defaultLocale, getLocalizedPath, type Locale } from "@/lib/i18n";
 import { localizeCapability } from "@/lib/localized-content";
 import { getProviderLogoPath, ProviderLogo } from "@/components/provider-logo";
@@ -300,13 +300,27 @@ export function ModelPositioningTimeline({
                 )}
               </div>
 
-              <div className="flex items-center gap-4">
+              <div className="flex flex-wrap items-center gap-4">
                 <Link
                   href={getLocalizedPath(locale, `/${selected.providerSlug}/${selected.id}`)}
                   className="font-medium text-foreground underline underline-offset-4 hover:opacity-80"
                 >
                   {u.details} ↗
                 </Link>
+                <a
+                  href={crazyrouterToolLink(
+                    locale,
+                    selected.crazyrouterModelId || selected.id,
+                    selected.providerSlug,
+                    campaign,
+                    `${selected.id}__config`,
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-blue-700 underline underline-offset-4 hover:opacity-80"
+                >
+                  {apiText[locale].quickstart} ↗
+                </a>
                 <a
                   href={crazyrouterLink(
                     locale,

@@ -11,7 +11,7 @@ import {
 } from "@/lib/data";
 import { defaultLocale, getDictionary, getLocalizedPath, Locale } from "@/lib/i18n";
 import { localizeCapability, localizeModelForDisplay } from "@/lib/localized-content";
-import { apiModel, apiSnapshot, apiText, crazyrouterLink } from "@/lib/crazyrouter";
+import { apiModel, apiSnapshot, apiText, crazyrouterLink, crazyrouterToolLink } from "@/lib/crazyrouter";
 import { ProviderLogo } from "@/components/provider-logo";
 
 export function ModelPageContent({
@@ -144,16 +144,28 @@ export function ModelPageContent({
           <h3 className="text-lg font-semibold mb-2">{access.catalogue}</h3>
           <p className="text-sm text-muted-foreground mb-4">{api ? `${access.prices}: $${api.input} / $${api.output}` : access.unavailable}</p>
           <p className="text-xs text-muted-foreground mb-4">{access.checked}: {apiSnapshot.observedAt}. {access.note}</p>
-          <a
-            href={crazyrouterLink(locale, `/${locale}/pricing`, model.id, "api_cta")}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-6 py-2.5 text-sm font-medium text-primary-foreground shadow transition-colors hover:bg-primary/90"
-          >
-            {t.common.getApiAccess} →
-          </a>
-          <Link href={getLocalizedPath(locale, "/api-models")} className="ml-4 inline-block text-sm">{access.title}</Link>
-          {api && <pre className="mt-6 overflow-x-auto rounded-lg border border-border bg-muted/60 p-4 text-left text-xs text-foreground"><code>{`curl https://crazyrouter.com/v1/chat/completions \\\n  -H "Authorization: Bearer $CRAZYROUTER_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '{"model":"${api.model}","messages":[{"role":"user","content":"Hello"}],"max_tokens":64}'`}</code></pre>}
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <a
+              href={crazyrouterLink(locale, `/${locale}/pricing`, model.id, "api_cta")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center rounded-md bg-primary px-6 py-2.5 text-sm font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary/90"
+            >
+              {t.common.getApiAccess} →
+            </a>
+            {model.status !== "deprecated" && (
+              <a
+                href={crazyrouterToolLink(locale, api?.model || model.id, provider.provider, "model_page", model.id)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center rounded-md border border-border bg-background px-5 py-2.5 text-sm font-medium text-foreground shadow-sm transition-colors hover:bg-accent"
+              >
+                {access.quickstart} ↗
+              </a>
+            )}
+            <Link href={getLocalizedPath(locale, "/api-models")} className="inline-block text-sm text-muted-foreground hover:text-foreground underline underline-offset-4">{access.title}</Link>
+          </div>
+          {api && <pre className="mt-6 overflow-x-auto rounded-lg border border-border bg-muted/60 p-4 text-left text-xs text-foreground"><code>{`curl https://api.crazyrouter.com/v1/chat/completions \\\n  -H "Authorization: Bearer $CRAZYROUTER_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '{"model":"${api.model}","messages":[{"role":"user","content":"Hello"}],"max_tokens":64}'`}</code></pre>}
         </div>
 
         <section>

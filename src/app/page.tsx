@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getAllProviders, getRecentChangelog } from "@/lib/data";
 import { FilterableTimeline } from "@/components/filterable-timeline";
 import { ModelPositioningTimeline } from "@/components/model-positioning-timeline";
+import { NewsletterDigest } from "@/components/newsletter-digest";
 import { buildPositionedModels } from "@/lib/model-timeline";
 import { ProviderLogo } from "@/components/provider-logo";
 import { LocalizedShell } from "@/components/localized-shell";
@@ -139,6 +140,11 @@ export function HomePageContent({ locale = defaultLocale }: { locale?: Locale })
           maxModels={12}
           campaign="homepage_positioning_map"
         />
+      </section>
+
+      {/* Weekly Model Digest Subscription */}
+      <section className="container mx-auto max-w-6xl px-4 pt-8">
+        <NewsletterDigest locale={locale} source="homepage_digest" />
       </section>
 
       {/* Recent Changes */}

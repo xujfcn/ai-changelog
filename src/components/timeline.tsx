@@ -2,6 +2,7 @@ import Link from "next/link";
 import { FlatChangelogEntry, formatDate, getChangeTypeBadge } from "@/lib/data";
 import { defaultLocale, getLocalizedPath, Locale } from "@/lib/i18n";
 import { ProviderLogo } from "@/components/provider-logo";
+import { apiModel, apiText, crazyrouterToolLink } from "@/lib/crazyrouter";
 
 export function TimelineEntry({
   entry,
@@ -11,6 +12,8 @@ export function TimelineEntry({
   locale?: Locale;
 }) {
   const badge = getChangeTypeBadge(entry.type, locale);
+  const api = entry.type !== "deprecation" ? apiModel(entry.modelId) : undefined;
+  const showTryApi = entry.type !== "deprecation";
 
   return (
     <div className="relative pl-10 pb-8 last:pb-0">
@@ -39,6 +42,22 @@ export function TimelineEntry({
             <ProviderLogo provider={entry.providerSlug} size={13} />
             {entry.providerName}
           </Link>
+          {showTryApi && (
+            <a
+              href={crazyrouterToolLink(
+                locale,
+                api?.model || entry.modelId,
+                entry.providerSlug,
+                "timeline_entry",
+                entry.modelId
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ml-auto inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50/80 px-2.5 py-0.5 text-[11px] font-medium text-emerald-700 transition-colors hover:bg-emerald-100"
+            >
+              {apiText[locale].tryApi} ↗
+            </a>
+          )}
         </div>
         <Link
           href={getLocalizedPath(locale, `/${entry.providerSlug}/${entry.modelId}`)}

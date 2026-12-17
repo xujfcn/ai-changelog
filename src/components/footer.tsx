@@ -8,6 +8,18 @@ import { apiText, crazyrouterLink } from "@/lib/crazyrouter";
 export function Footer({ locale = defaultLocale }: { locale?: Locale }) {
   const providers = getAllProviders();
   const t = getDictionary(locale);
+  const toolsPath =
+    locale === "zh"
+      ? "/tools/zh/base-url-config-generator/"
+      : locale === "ja"
+        ? "/tools/ja/base-url-config-generator/"
+        : locale === "ru"
+          ? "/tools/ru/base-url-config-generator/"
+          : "/tools/base-url-config-generator/";
+  const ipcrazyToolsUrl =
+    locale === "zh"
+      ? "https://ipcrazy.com/zh/tools?utm_source=aichangelog&utm_medium=referral&utm_campaign=ecosystem_footer"
+      : "https://ipcrazy.com/tools?utm_source=aichangelog&utm_medium=referral&utm_campaign=ecosystem_footer";
 
   return (
     <footer className="border-t border-border/40 bg-background">
@@ -79,6 +91,26 @@ export function Footer({ locale = defaultLocale }: { locale?: Locale }) {
                   className="text-sm text-muted-foreground hover:text-foreground transition-colors"
                 >
                   {t.common.crazyrouterApi} →
+                </a>
+              </li>
+              <li>
+                <a
+                  href={crazyrouterLink(locale, toolsPath, "seo", "footer_tools")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  {apiText[locale].quickstart} →
+                </a>
+              </li>
+              <li>
+                <a
+                  href={ipcrazyToolsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  IPCrazy Proxy Tools →
                 </a>
               </li>
             </ul>
