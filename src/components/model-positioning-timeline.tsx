@@ -26,7 +26,9 @@ const TIER_COLORS: Record<PositioningTier, string> = {
 function fmtUsd(val: number | null): string {
   if (val === null) return "N/A";
   if (val === 0) return "Free";
-  return val < 0.1 ? `$${val.toFixed(3)}` : `$${val.toFixed(2)}`;
+  const rounded3 = Math.round(val * 1000) / 1000;
+  const decimals = Math.abs(rounded3 * 100 - Math.round(rounded3 * 100)) > 1e-6 ? 3 : 2;
+  return `$${rounded3.toFixed(decimals)}`;
 }
 
 export function ModelPositioningTimeline({
@@ -296,6 +298,7 @@ export function ModelPositioningTimeline({
                 {selected.crazyrouterInput !== null && (
                   <span className="font-medium text-emerald-700">
                     {u.crPrice}: {fmtUsd(selected.crazyrouterInput)} / {fmtUsd(selected.crazyrouterOutput)}
+                    {selected.crazyrouterPriceTier ? ` (${selected.crazyrouterPriceTier})` : ""}
                   </span>
                 )}
               </div>

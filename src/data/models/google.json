@@ -5,6 +5,37 @@
   "website": "https://ai.google.dev",
   "models": [
     {
+      "id": "gemini-helium",
+      "name": "Gemini Helium",
+      "status": "active",
+      "contextWindow": 1000000,
+      "releaseDate": "2026-12-18",
+      "description": "High-speed, cost-efficient successor to Gemini 4 Hydrogen in Google's element-named Gemini lineup, engineered for high-volume coding, parallel subagent loops, and lower output token latency across a 1M context window.",
+      "pricing": {
+        "input": 1.5,
+        "output": 7.5,
+        "note": "Available via Google AI Studio and the Gemini API as gemini-helium"
+      },
+      "capabilities": [
+        "text",
+        "vision",
+        "audio",
+        "video",
+        "code",
+        "reasoning",
+        "tool-use",
+        "function-calling",
+        "json-mode"
+      ],
+      "changelog": [
+        {
+          "date": "2026-12-18",
+          "type": "release",
+          "description": "Gemini Helium (gemini-helium) launched in Google AI Studio and the Gemini API as the faster, more token-efficient successor to Gemini 4 Hydrogen with a 1M context window at $1.50/$7.50 per 1M tokens"
+        }
+      ]
+    },
+    {
       "id": "gemini-4-neon",
       "name": "Gemini 4 Neon",
       "status": "active",

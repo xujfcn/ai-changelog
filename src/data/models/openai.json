@@ -5,6 +5,63 @@
   "website": "https://openai.com",
   "models": [
     {
+      "id": "gpt-6.2-cyber",
+      "name": "GPT-6.2 Cyber",
+      "status": "preview",
+      "contextWindow": 1100000,
+      "releaseDate": "2026-12-21",
+      "description": "OpenAI's specialized cybersecurity reasoning model built for autonomous vulnerability discovery, binary/firmware analysis without source code, exploit verification, and patch testing under Trusted Access for Cyber.",
+      "pricing": {
+        "input": null,
+        "output": null,
+        "note": "Gated availability via OpenAI Trusted Access for Cyber and Daybreak Red/Blue enterprise tiers"
+      },
+      "capabilities": [
+        "text",
+        "code",
+        "reasoning",
+        "security",
+        "tool-use",
+        "function-calling"
+      ],
+      "changelog": [
+        {
+          "date": "2026-12-21",
+          "type": "release",
+          "description": "GPT-6.2 Cyber (gpt-6.2-cyber) launched with the Daybreak platform and a 1.1M context window for vetted cybersecurity research, binary analysis, and defensive patch verification"
+        }
+      ]
+    },
+    {
+      "id": "gpt-live-1.2",
+      "name": "GPT-Live-1.2",
+      "status": "active",
+      "contextWindow": 128000,
+      "releaseDate": "2026-12-18",
+      "description": "Full-duplex real-time multimodal model bringing continuous live video understanding alongside low-latency audio listening and speech output to ChatGPT and the OpenAI API.",
+      "pricing": {
+        "input": null,
+        "output": null,
+        "note": "Billed under OpenAI Realtime audio and live video streaming API rates"
+      },
+      "capabilities": [
+        "text",
+        "vision",
+        "audio",
+        "video",
+        "speech",
+        "realtime",
+        "tool-use"
+      ],
+      "changelog": [
+        {
+          "date": "2026-12-18",
+          "type": "release",
+          "description": "GPT-Live-1.2 released across ChatGPT and the OpenAI API with full-duplex live video feeds and real-time conversational audio"
+        }
+      ]
+    },
+    {
       "id": "gpt-6.3-astra",
       "name": "GPT-6.3 Astra",
       "status": "active",

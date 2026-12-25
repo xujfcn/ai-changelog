@@ -4,8 +4,25 @@ import type { Locale } from "./i18n";
 export type ApiModel = (typeof snapshot.models)[number];
 export const apiSnapshot = snapshot;
 
+export const CRAZYROUTER_ID_ALIAS: Record<string, string> = {
+  "deepseek-v4-pro-preview": "deepseek-v4-pro",
+  "deepseek-v4-1-flash": "deepseek-v4.1-flash",
+  "gemini-3-8-flash": "gemini-3.8-flash",
+  "gemini-3-7-flash": "gemini-3.7-flash",
+  "gemini-3-5-flash-lite": "gemini-3.5-flash-lite",
+  "gemini-3-1-pro": "gemini-3.1-pro",
+  "gemini-3-1-flash-lite": "gemini-3.1-flash-lite",
+  "gemini-2-5-pro": "gemini-2.5-pro",
+  "gemini-2-5-flash": "gemini-2.5-flash",
+};
+
+export function resolveCrazyrouterModelId(id: string): string {
+  return CRAZYROUTER_ID_ALIAS[id] ?? id;
+}
+
 export function apiModel(id: string): ApiModel | undefined {
-  return snapshot.models.find(model => model.model === id);
+  const resolved = resolveCrazyrouterModelId(id);
+  return snapshot.models.find(model => model.model === resolved);
 }
 
 export function crazyrouterLink(locale: Locale, path: string, campaign: string, placement: string): string {

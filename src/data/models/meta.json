@@ -5,6 +5,34 @@
   "website": "https://ai.meta.com",
   "models": [
     {
+      "id": "muse-glimmer-1-5",
+      "name": "Muse Glimmer 1.5",
+      "status": "active",
+      "contextWindow": 1048576,
+      "releaseDate": "2026-12-18",
+      "description": "Meta's 30B-parameter dense open-weight multimodal model (Apache 2.0) with hybrid sliding-window attention and 1M-token context, engineered for local coding agents and native video/image understanding on single consumer GPUs.",
+      "pricing": {
+        "input": 0.0,
+        "output": 0.0,
+        "note": "Open-weight Apache 2.0 release (~30B dense multimodal); free to self-host or billed by third-party inference hosts"
+      },
+      "capabilities": [
+        "text",
+        "vision",
+        "video",
+        "code",
+        "reasoning",
+        "tool-use"
+      ],
+      "changelog": [
+        {
+          "date": "2026-12-18",
+          "type": "release",
+          "description": "Meta released Muse Glimmer 1.5 under Apache 2.0 as a 30B dense multimodal open-weight model with a 1,048,576-token context window optimized for local single-GPU coding agents"
+        }
+      ]
+    },
+    {
       "id": "muse-ember-1-1",
       "name": "Muse Ember 1.1",
       "status": "active",

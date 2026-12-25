@@ -1,5 +1,5 @@
 {
-  "observedAt": "2026-12-16T14:09:18+00:00",
+  "observedAt": "2026-12-25T13:37:28+00:00",
   "source": "https://crazyrouter.com/api/pricing",
   "models": [
     {
@@ -89,9 +89,9 @@
           "inputTokensAtMost": 100000,
           "input": 0.1,
           "cachedInput": 0.01,
+          "output": 0.5,
           "cacheWrite": 0.125,
-          "cacheWrite1h": 0.2,
-          "output": 0.5
+          "cacheWrite1h": 0.2
         },
         {
           "name": "100k_plus",
@@ -99,12 +99,21 @@
           "inputTokensAtMost": null,
           "input": 0.5,
           "cachedInput": 0.05,
+          "output": 2.5,
           "cacheWrite": 0.625,
-          "cacheWrite1h": 1.0,
-          "output": 2.5
+          "cacheWrite1h": 1
         }
       ],
       "billingExpression": "len <= 100000 ? tier(\"0_100k\", p * 0.1 + cr * 0.01 + cc * 0.125 + cc1h * 0.2 + c * 0.5) : tier(\"100k_plus\", p * 0.5 + cr * 0.05 + cc * 0.625 + cc1h * 1 + c * 2.5)"
+    },
+    {
+      "model": "claude-opus-4-5",
+      "input": 3.25,
+      "output": 16.25,
+      "cachedInput": 0.325,
+      "discount": 0.65,
+      "billingMode": "ratio",
+      "tiers": []
     },
     {
       "model": "claude-opus-4-8",
@@ -126,8 +135,8 @@
     },
     {
       "model": "claude-opus-5-5",
-      "input": 4.0,
-      "output": 20.0,
+      "input": 4,
+      "output": 20,
       "cachedInput": 0.2,
       "discount": 1,
       "billingMode": "tiered_expr",
@@ -136,11 +145,32 @@
           "name": "standard",
           "inputTokensAbove": null,
           "inputTokensAtMost": null,
-          "input": 4.0,
+          "input": 4,
           "cachedInput": 0.2,
-          "cacheWrite": 5.0,
-          "cacheWrite1h": 8.0,
-          "output": 20.0
+          "output": 20,
+          "cacheWrite": 5,
+          "cacheWrite1h": 8
+        }
+      ],
+      "billingExpression": "tier(\"standard\", p * 4 + cr * 0.2 + cc * 5 + cc1h * 8 + c * 20)"
+    },
+    {
+      "model": "claude-opus-5-6",
+      "input": 4,
+      "output": 20,
+      "cachedInput": 0.2,
+      "discount": 1,
+      "billingMode": "tiered_expr",
+      "tiers": [
+        {
+          "name": "standard",
+          "inputTokensAbove": null,
+          "inputTokensAtMost": null,
+          "input": 4,
+          "cachedInput": 0.2,
+          "output": 20,
+          "cacheWrite": 5,
+          "cacheWrite1h": 8
         }
       ],
       "billingExpression": "tier(\"standard\", p * 4 + cr * 0.2 + cc * 5 + cc1h * 8 + c * 20)"
@@ -156,8 +186,8 @@
     },
     {
       "model": "claude-sonnet-5-5",
-      "input": 2.0,
-      "output": 10.0,
+      "input": 2,
+      "output": 10,
       "cachedInput": 0.1,
       "discount": 1,
       "billingMode": "tiered_expr",
@@ -166,14 +196,191 @@
           "name": "standard",
           "inputTokensAbove": null,
           "inputTokensAtMost": null,
-          "input": 2.0,
+          "input": 2,
           "cachedInput": 0.1,
+          "output": 10,
           "cacheWrite": 2.5,
-          "cacheWrite1h": 4.0,
-          "output": 10.0
+          "cacheWrite1h": 4
         }
       ],
       "billingExpression": "tier(\"standard\", p * 2 + cr * 0.1 + cc * 2.5 + cc1h * 4 + c * 10)"
+    },
+    {
+      "model": "claude-sonnet-5-6",
+      "input": 2,
+      "output": 10,
+      "cachedInput": 0.1,
+      "discount": 1,
+      "billingMode": "tiered_expr",
+      "tiers": [
+        {
+          "name": "standard",
+          "inputTokensAbove": null,
+          "inputTokensAtMost": null,
+          "input": 2,
+          "cachedInput": 0.1,
+          "output": 10,
+          "cacheWrite": 2.5,
+          "cacheWrite1h": 4
+        }
+      ],
+      "billingExpression": "tier(\"standard\", p * 2 + cr * 0.1 + cc * 2.5 + cc1h * 4 + c * 10)"
+    },
+    {
+      "model": "deepseek-v4-flash",
+      "input": 0.45,
+      "output": 1.34,
+      "cachedInput": 0.02,
+      "discount": 1,
+      "billingMode": "time_tiered",
+      "tiers": [
+        {
+          "name": "peak",
+          "inputTokensAbove": null,
+          "inputTokensAtMost": null,
+          "input": 0.45,
+          "cachedInput": 0.02,
+          "output": 1.34
+        },
+        {
+          "name": "off_peak",
+          "inputTokensAbove": null,
+          "inputTokensAtMost": null,
+          "input": 0.23,
+          "cachedInput": 0.01,
+          "output": 0.67
+        }
+      ],
+      "timePricing": {
+        "timezone": "Asia/Shanghai",
+        "peakWindows": [
+          {
+            "start": "09:00",
+            "end": "12:00"
+          },
+          {
+            "start": "14:00",
+            "end": "18:00"
+          }
+        ]
+      }
+    },
+    {
+      "model": "deepseek-v4-flash-vision-exp",
+      "input": 0.298507,
+      "output": 1.19403,
+      "cachedInput": 0.00597,
+      "discount": 1,
+      "billingMode": "time_tiered",
+      "tiers": [
+        {
+          "name": "peak",
+          "inputTokensAbove": null,
+          "inputTokensAtMost": null,
+          "input": 0.298507,
+          "cachedInput": 0.00597,
+          "output": 1.19403
+        },
+        {
+          "name": "off_peak",
+          "inputTokensAbove": null,
+          "inputTokensAtMost": null,
+          "input": 0.149254,
+          "cachedInput": 0.002985,
+          "output": 0.597015
+        }
+      ],
+      "timePricing": {
+        "timezone": "Asia/Shanghai",
+        "peakWindows": [
+          {
+            "start": "09:00",
+            "end": "12:00"
+          },
+          {
+            "start": "14:00",
+            "end": "18:00"
+          }
+        ]
+      }
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "input": 1.34,
+      "output": 4,
+      "cachedInput": 0.05,
+      "discount": 1,
+      "billingMode": "time_tiered",
+      "tiers": [
+        {
+          "name": "peak",
+          "inputTokensAbove": null,
+          "inputTokensAtMost": null,
+          "input": 1.34,
+          "cachedInput": 0.05,
+          "output": 4
+        },
+        {
+          "name": "off_peak",
+          "inputTokensAbove": null,
+          "inputTokensAtMost": null,
+          "input": 0.67,
+          "cachedInput": 0.03,
+          "output": 2
+        }
+      ],
+      "timePricing": {
+        "timezone": "Asia/Shanghai",
+        "peakWindows": [
+          {
+            "start": "09:00",
+            "end": "12:00"
+          },
+          {
+            "start": "14:00",
+            "end": "18:00"
+          }
+        ]
+      }
+    },
+    {
+      "model": "deepseek-v4.1-flash",
+      "input": 0.298507,
+      "output": 1.19403,
+      "cachedInput": 0.00597,
+      "discount": 1,
+      "billingMode": "time_tiered",
+      "tiers": [
+        {
+          "name": "peak",
+          "inputTokensAbove": null,
+          "inputTokensAtMost": null,
+          "input": 0.298507,
+          "cachedInput": 0.00597,
+          "output": 1.19403
+        },
+        {
+          "name": "off_peak",
+          "inputTokensAbove": null,
+          "inputTokensAtMost": null,
+          "input": 0.149254,
+          "cachedInput": 0.002985,
+          "output": 0.597015
+        }
+      ],
+      "timePricing": {
+        "timezone": "Asia/Shanghai",
+        "peakWindows": [
+          {
+            "start": "09:00",
+            "end": "12:00"
+          },
+          {
+            "start": "14:00",
+            "end": "18:00"
+          }
+        ]
+      }
     },
     {
       "model": "doubao-seed-2-1-turbo-260628",
@@ -204,8 +411,8 @@
     },
     {
       "model": "gemini-3.1-flash",
-      "input": 75.0,
-      "output": 300.0,
+      "input": 75,
+      "output": 300,
       "cachedInput": null,
       "discount": 1,
       "billingMode": "ratio",
@@ -217,7 +424,7 @@
       "output": 0.825,
       "cachedInput": 0.01375,
       "discount": 0.55,
-      "billingMode": "ratio",
+      "billingMode": "per_token",
       "tiers": []
     },
     {
@@ -232,10 +439,19 @@
     {
       "model": "gemini-3.5-flash",
       "input": 1.5,
-      "output": 9.0,
+      "output": 9,
       "cachedInput": 0.15,
       "discount": 1,
       "billingMode": "ratio",
+      "tiers": []
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "input": 0.3,
+      "output": 2.5,
+      "cachedInput": 0.03,
+      "discount": 1,
+      "billingMode": "per_token",
       "tiers": []
     },
     {
@@ -252,8 +468,8 @@
           "inputTokensAtMost": null,
           "input": 0.75,
           "cachedInput": 0.075,
-          "audioInput": 0.75,
-          "output": 3.75
+          "output": 3.75,
+          "audioInput": 0.75
         }
       ],
       "billingExpression": "tier(\"standard\", p * 0.75 + cr * 0.075 + ai * 0.75 + c * 3.75)"
@@ -269,8 +485,8 @@
     },
     {
       "model": "gemini-4-argon",
-      "input": 4.0,
-      "output": 20.0,
+      "input": 4,
+      "output": 20,
       "cachedInput": 0.2,
       "discount": 1,
       "billingMode": "tiered_expr",
@@ -279,18 +495,18 @@
           "name": "standard",
           "inputTokensAbove": null,
           "inputTokensAtMost": null,
-          "input": 4.0,
+          "input": 4,
           "cachedInput": 0.2,
-          "audioInput": 4.0,
-          "output": 20.0
+          "output": 20,
+          "audioInput": 4
         }
       ],
       "billingExpression": "tier(\"standard\", p * 4 + cr * 0.2 + ai * 4 + c * 20)"
     },
     {
       "model": "gemini-4-carbon",
-      "input": 4.0,
-      "output": 20.0,
+      "input": 4,
+      "output": 20,
       "cachedInput": 0.2,
       "discount": 1,
       "billingMode": "tiered_expr",
@@ -299,10 +515,10 @@
           "name": "standard",
           "inputTokensAbove": null,
           "inputTokensAtMost": null,
-          "input": 4.0,
+          "input": 4,
           "cachedInput": 0.2,
-          "audioInput": 4.0,
-          "output": 20.0
+          "output": 20,
+          "audioInput": 4
         }
       ],
       "billingExpression": "tier(\"standard\", p * 4 + cr * 0.2 + ai * 4 + c * 20)"
@@ -321,16 +537,16 @@
           "inputTokensAtMost": null,
           "input": 1.5,
           "cachedInput": 0.075,
-          "audioInput": 1.5,
-          "output": 7.5
+          "output": 7.5,
+          "audioInput": 1.5
         }
       ],
       "billingExpression": "tier(\"standard\", p * 1.5 + cr * 0.075 + ai * 1.5 + c * 7.5)"
     },
     {
       "model": "gemini-4-neon",
-      "input": 3.0,
-      "output": 15.0,
+      "input": 3,
+      "output": 15,
       "cachedInput": 0.15,
       "discount": 1,
       "billingMode": "tiered_expr",
@@ -339,17 +555,17 @@
           "name": "standard",
           "inputTokensAbove": null,
           "inputTokensAtMost": null,
-          "input": 3.0,
+          "input": 3,
           "cachedInput": 0.15,
-          "audioInput": 3.0,
-          "output": 15.0
+          "output": 15,
+          "audioInput": 3
         }
       ],
       "billingExpression": "tier(\"standard\", p * 3 + cr * 0.15 + ai * 3 + c * 15)"
     },
     {
       "model": "glm-5",
-      "input": 1.0,
+      "input": 1,
       "output": 3.2,
       "cachedInput": 0.2,
       "discount": 1,
@@ -359,10 +575,10 @@
           "name": "standard",
           "inputTokensAbove": null,
           "inputTokensAtMost": null,
-          "input": 1.0,
+          "input": 1,
           "cachedInput": 0.2,
-          "cacheWrite": 0.0,
-          "output": 3.2
+          "output": 3.2,
+          "cacheWrite": 0
         }
       ],
       "billingExpression": "tier(\"standard\", p * 1 + cr * 0.2 + cc * 0 + c * 3.2)"
@@ -370,7 +586,7 @@
     {
       "model": "glm-5-turbo",
       "input": 1.2,
-      "output": 4.0,
+      "output": 4,
       "cachedInput": null,
       "discount": 1,
       "billingMode": "ratio",
@@ -477,9 +693,9 @@
     },
     {
       "model": "gpt-4o",
-      "input": 2.0,
-      "output": 8.0,
-      "cachedInput": 1.0,
+      "input": 2,
+      "output": 8,
+      "cachedInput": 1,
       "discount": 0.8,
       "billingMode": "ratio",
       "tiers": []
@@ -495,8 +711,8 @@
     },
     {
       "model": "gpt-5",
-      "input": 1.0,
-      "output": 8.0,
+      "input": 1,
+      "output": 8,
       "cachedInput": 0.104,
       "discount": 0.8,
       "billingMode": "ratio",
@@ -504,8 +720,8 @@
     },
     {
       "model": "gpt-5-codex",
-      "input": 1.0,
-      "output": 8.0,
+      "input": 1,
+      "output": 8,
       "cachedInput": 0.104,
       "discount": 0.8,
       "billingMode": "ratio",
@@ -541,8 +757,8 @@
     },
     {
       "model": "gpt-5-pro",
-      "input": 15.0,
-      "output": 120.0,
+      "input": 15,
+      "output": 120,
       "cachedInput": 7.5,
       "discount": 1,
       "billingMode": "ratio",
@@ -550,8 +766,8 @@
     },
     {
       "model": "gpt-5.1",
-      "input": 1.0,
-      "output": 8.0,
+      "input": 1,
+      "output": 8,
       "cachedInput": 0.1,
       "discount": 0.8,
       "billingMode": "ratio",
@@ -559,10 +775,19 @@
     },
     {
       "model": "gpt-5.1-codex",
-      "input": 1.0,
-      "output": 8.0,
+      "input": 1,
+      "output": 8,
       "cachedInput": 0.1,
       "discount": 0.8,
+      "billingMode": "ratio",
+      "tiers": []
+    },
+    {
+      "model": "gpt-5.1-codex-max",
+      "input": 0.8125,
+      "output": 6.5,
+      "cachedInput": 0.08125,
+      "discount": 0.65,
       "billingMode": "ratio",
       "tiers": []
     },
@@ -578,7 +803,7 @@
     {
       "model": "gpt-5.2",
       "input": 1.75,
-      "output": 14.0,
+      "output": 14,
       "cachedInput": 0.175,
       "discount": 1,
       "billingMode": "ratio",
@@ -604,8 +829,8 @@
     },
     {
       "model": "gpt-5.4",
-      "input": 2.0,
-      "output": 12.0,
+      "input": 2,
+      "output": 12,
       "cachedInput": 0.2,
       "discount": 0.8,
       "billingMode": "tiered_expr",
@@ -614,17 +839,17 @@
           "name": "standard",
           "inputTokensAbove": null,
           "inputTokensAtMost": 272000,
-          "input": 2.0,
-          "output": 12.0,
-          "cachedInput": 0.2
+          "input": 2,
+          "cachedInput": 0.2,
+          "output": 12
         },
         {
           "name": "long_context",
           "inputTokensAbove": 272000,
           "inputTokensAtMost": null,
-          "input": 4.0,
-          "output": 18.0,
-          "cachedInput": 0.4
+          "input": 4,
+          "cachedInput": 0.4,
+          "output": 18
         }
       ],
       "billingExpression": "len <= 272000 ? tier(\"standard\", p * 2.5 + c * 15 + cr * 0.25) : tier(\"long_context\", p * 5 + c * 22.5 + cr * 0.5)"
@@ -641,7 +866,7 @@
     {
       "model": "gpt-5.4-nano",
       "input": 0.16,
-      "output": 1.0,
+      "output": 1,
       "cachedInput": 0.016,
       "discount": 0.8,
       "billingMode": "tiered_expr",
@@ -652,15 +877,15 @@
           "inputTokensAtMost": null,
           "input": 0.16,
           "cachedInput": 0.016,
-          "output": 1.0
+          "output": 1
         }
       ],
       "billingExpression": "tier(\"standard\", p * 0.2 + cr * 0.02 + c * 1.25)"
     },
     {
       "model": "gpt-5.4-pro",
-      "input": 30.0,
-      "output": 180.0,
+      "input": 30,
+      "output": 180,
       "cachedInput": null,
       "discount": 1,
       "billingMode": "tiered_expr",
@@ -669,15 +894,17 @@
           "name": "standard",
           "inputTokensAbove": null,
           "inputTokensAtMost": 272000,
-          "input": 30.0,
-          "output": 180.0
+          "input": 30,
+          "cachedInput": null,
+          "output": 180
         },
         {
           "name": "long_context",
           "inputTokensAbove": 272000,
           "inputTokensAtMost": null,
-          "input": 60.0,
-          "output": 270.0
+          "input": 60,
+          "cachedInput": null,
+          "output": 270
         }
       ],
       "billingExpression": "len <= 272000 ? tier(\"standard\", p * 30 + c * 180) : tier(\"long_context\", p * 60 + c * 270)"
@@ -695,16 +922,16 @@
           "inputTokensAbove": null,
           "inputTokensAtMost": 272000,
           "input": 3.25,
-          "output": 19.5,
-          "cachedInput": 0.325
+          "cachedInput": 0.325,
+          "output": 19.5
         },
         {
           "name": "long_context",
           "inputTokensAbove": 272000,
           "inputTokensAtMost": null,
           "input": 6.5,
-          "output": 29.25,
-          "cachedInput": 0.65
+          "cachedInput": 0.65,
+          "output": 29.25
         }
       ],
       "billingExpression": "len <= 272000 ? tier(\"standard\", p * 5 + c * 30 + cr * 0.5) : tier(\"long_context\", p * 10 + c * 45 + cr * 1)"
@@ -722,16 +949,16 @@
           "inputTokensAbove": null,
           "inputTokensAtMost": 272000,
           "input": 0.16,
-          "output": 0.96,
-          "cachedInput": 0.016
+          "cachedInput": 0.016,
+          "output": 0.96
         },
         {
           "name": "long_context",
           "inputTokensAbove": 272000,
           "inputTokensAtMost": null,
           "input": 0.32,
-          "output": 1.44,
-          "cachedInput": 0.032
+          "cachedInput": 0.032,
+          "output": 1.44
         }
       ],
       "billingExpression": "len <= 272000 ? tier(\"standard\", p * 0.2 + c * 1.2 + cr * 0.02) : tier(\"long_context\", p * 0.4 + c * 1.8 + cr * 0.04)"
@@ -739,7 +966,7 @@
     {
       "model": "gpt-5.6-sol",
       "input": 2.6,
-      "output": 13.0,
+      "output": 13,
       "cachedInput": 0.26,
       "discount": 0.65,
       "billingMode": "tiered_expr",
@@ -749,8 +976,8 @@
           "inputTokensAbove": null,
           "inputTokensAtMost": 272000,
           "input": 2.6,
-          "output": 13.0,
           "cachedInput": 0.26,
+          "output": 13,
           "cacheWrite": 3.25
         },
         {
@@ -758,8 +985,8 @@
           "inputTokensAbove": 272000,
           "inputTokensAtMost": null,
           "input": 5.2,
-          "output": 19.5,
           "cachedInput": 0.52,
+          "output": 19.5,
           "cacheWrite": 6.5
         }
       ],
@@ -778,16 +1005,16 @@
           "inputTokensAbove": null,
           "inputTokensAtMost": 272000,
           "input": 1.3,
-          "output": 7.8,
-          "cachedInput": 0.13
+          "cachedInput": 0.13,
+          "output": 7.8
         },
         {
           "name": "long_context",
           "inputTokensAbove": 272000,
           "inputTokensAtMost": null,
           "input": 2.6,
-          "output": 11.7,
-          "cachedInput": 0.26
+          "cachedInput": 0.26,
+          "output": 11.7
         }
       ],
       "billingExpression": "len <= 272000 ? tier(\"standard\", p * 2 + c * 12 + cr * 0.2) : tier(\"long_context\", p * 4 + c * 18 + cr * 0.4)"
@@ -806,17 +1033,17 @@
           "inputTokensAtMost": 272000,
           "input": 6.5,
           "cachedInput": 0.65,
-          "cacheWrite": 8.125,
-          "output": 32.5
+          "output": 32.5,
+          "cacheWrite": 8.125
         },
         {
           "name": "272k_plus",
           "inputTokensAbove": 272000,
           "inputTokensAtMost": null,
-          "input": 13.0,
+          "input": 13,
           "cachedInput": 1.3,
-          "cacheWrite": 16.25,
-          "output": 48.75
+          "output": 48.75,
+          "cacheWrite": 16.25
         }
       ],
       "billingExpression": "len <= 272000 ? tier(\"0_272k\", p * 10 + cr * 1 + cc * 12.5 + c * 50) : tier(\"272k_plus\", p * 20 + cr * 2 + cc * 25 + c * 75)"
@@ -835,8 +1062,8 @@
           "inputTokensAtMost": 272000,
           "input": 0.08,
           "cachedInput": 0.008,
-          "cacheWrite": 0.1,
-          "output": 0.4
+          "output": 0.4,
+          "cacheWrite": 0.1
         },
         {
           "name": "272k_plus",
@@ -844,8 +1071,8 @@
           "inputTokensAtMost": null,
           "input": 0.16,
           "cachedInput": 0.016,
-          "cacheWrite": 0.2,
-          "output": 0.6
+          "output": 0.6,
+          "cacheWrite": 0.2
         }
       ],
       "billingExpression": "len <= 272000 ? tier(\"0_272k\", p * 0.1 + cr * 0.01 + cc * 0.125 + c * 0.5) : tier(\"272k_plus\", p * 0.2 + cr * 0.02 + cc * 0.25 + c * 0.75)"
@@ -864,8 +1091,8 @@
           "inputTokensAtMost": 272000,
           "input": 1.3,
           "cachedInput": 0.13,
-          "cacheWrite": 1.625,
-          "output": 6.5
+          "output": 6.5,
+          "cacheWrite": 1.625
         },
         {
           "name": "272k_plus",
@@ -873,16 +1100,16 @@
           "inputTokensAtMost": null,
           "input": 2.6,
           "cachedInput": 0.26,
-          "cacheWrite": 3.25,
-          "output": 9.75
+          "output": 9.75,
+          "cacheWrite": 3.25
         }
       ],
       "billingExpression": "len <= 272000 ? tier(\"0_272k\", p * 2 + cr * 0.2 + cc * 2.5 + c * 10) : tier(\"272k_plus\", p * 4 + cr * 0.4 + cc * 5 + c * 15)"
     },
     {
       "model": "gpt-6.1-sol",
-      "input": 2.0,
-      "output": 10.0,
+      "input": 2,
+      "output": 10,
       "cachedInput": 0.1,
       "discount": 1,
       "billingMode": "tiered_expr",
@@ -891,27 +1118,27 @@
           "name": "0_272k",
           "inputTokensAbove": null,
           "inputTokensAtMost": 272000,
-          "input": 2.0,
+          "input": 2,
           "cachedInput": 0.1,
-          "cacheWrite": 2.5,
-          "output": 10.0
+          "output": 10,
+          "cacheWrite": 2.5
         },
         {
           "name": "272k_plus",
           "inputTokensAbove": 272000,
           "inputTokensAtMost": null,
-          "input": 4.0,
+          "input": 4,
           "cachedInput": 0.2,
-          "cacheWrite": 5.0,
-          "output": 15.0
+          "output": 15,
+          "cacheWrite": 5
         }
       ],
       "billingExpression": "len <= 272000 ? tier(\"0_272k\", p * 2 + cr * 0.1 + cc * 2.5 + c * 10) : tier(\"272k_plus\", p * 4 + cr * 0.2 + cc * 5 + c * 15)"
     },
     {
       "model": "gpt-6.1-terra",
-      "input": 1.0,
-      "output": 5.0,
+      "input": 1,
+      "output": 5,
       "cachedInput": 0.05,
       "discount": 1,
       "billingMode": "tiered_expr",
@@ -920,29 +1147,29 @@
           "name": "0_272k",
           "inputTokensAbove": null,
           "inputTokensAtMost": 272000,
-          "input": 1.0,
+          "input": 1,
           "cachedInput": 0.05,
+          "output": 5,
           "cacheWrite": 1.25,
-          "cacheWrite12h": 2.5,
-          "output": 5.0
+          "cacheWrite12h": 2.5
         },
         {
           "name": "272k_plus",
           "inputTokensAbove": 272000,
           "inputTokensAtMost": null,
-          "input": 2.0,
+          "input": 2,
           "cachedInput": 0.1,
+          "output": 7.5,
           "cacheWrite": 2.5,
-          "cacheWrite12h": 5.0,
-          "output": 7.5
+          "cacheWrite12h": 5
         }
       ],
       "billingExpression": "len <= 272000 ? tier(\"0_272k\", p * 1 + cr * 0.05 + cc * 1.25 + cc12h * 2.5 + c * 5) : tier(\"272k_plus\", p * 2 + cr * 0.1 + cc * 2.5 + cc12h * 5 + c * 7.5)"
     },
     {
       "model": "gpt-6.2-astra",
-      "input": 8.0,
-      "output": 40.0,
+      "input": 8,
+      "output": 40,
       "cachedInput": 0.4,
       "discount": 1,
       "billingMode": "tiered_expr",
@@ -951,29 +1178,29 @@
           "name": "0_272k",
           "inputTokensAbove": null,
           "inputTokensAtMost": 272000,
-          "input": 8.0,
+          "input": 8,
           "cachedInput": 0.4,
-          "cacheWrite": 10.0,
-          "cacheWrite12h": 20.0,
-          "output": 40.0
+          "output": 40,
+          "cacheWrite": 10,
+          "cacheWrite12h": 20
         },
         {
           "name": "272k_plus",
           "inputTokensAbove": 272000,
           "inputTokensAtMost": null,
-          "input": 16.0,
+          "input": 16,
           "cachedInput": 0.8,
-          "cacheWrite": 20.0,
-          "cacheWrite12h": 40.0,
-          "output": 60.0
+          "output": 60,
+          "cacheWrite": 20,
+          "cacheWrite12h": 40
         }
       ],
       "billingExpression": "len <= 272000 ? tier(\"0_272k\", p * 8 + cr * 0.4 + cc * 10 + cc12h * 20 + c * 40) : tier(\"272k_plus\", p * 16 + cr * 0.8 + cc * 20 + cc12h * 40 + c * 60)"
     },
     {
       "model": "gpt-6.2-sol",
-      "input": 2.0,
-      "output": 10.0,
+      "input": 2,
+      "output": 10,
       "cachedInput": 0.1,
       "discount": 1,
       "billingMode": "tiered_expr",
@@ -982,29 +1209,29 @@
           "name": "0_272k",
           "inputTokensAbove": null,
           "inputTokensAtMost": 272000,
-          "input": 2.0,
+          "input": 2,
           "cachedInput": 0.1,
+          "output": 10,
           "cacheWrite": 2.5,
-          "cacheWrite12h": 5.0,
-          "output": 10.0
+          "cacheWrite12h": 5
         },
         {
           "name": "272k_plus",
           "inputTokensAbove": 272000,
           "inputTokensAtMost": null,
-          "input": 4.0,
+          "input": 4,
           "cachedInput": 0.2,
-          "cacheWrite": 5.0,
-          "cacheWrite12h": 10.0,
-          "output": 15.0
+          "output": 15,
+          "cacheWrite": 5,
+          "cacheWrite12h": 10
         }
       ],
       "billingExpression": "len <= 272000 ? tier(\"0_272k\", p * 2 + cr * 0.1 + cc * 2.5 + cc12h * 5 + c * 10) : tier(\"272k_plus\", p * 4 + cr * 0.2 + cc * 5 + cc12h * 10 + c * 15)"
     },
     {
       "model": "gpt-6.3-astra",
-      "input": 8.0,
-      "output": 40.0,
+      "input": 8,
+      "output": 40,
       "cachedInput": 0.4,
       "discount": 1,
       "billingMode": "tiered_expr",
@@ -1013,24 +1240,33 @@
           "name": "0_272k",
           "inputTokensAbove": null,
           "inputTokensAtMost": 272000,
-          "input": 8.0,
+          "input": 8,
           "cachedInput": 0.4,
-          "cacheWrite": 10.0,
-          "cacheWrite12h": 20.0,
-          "output": 40.0
+          "output": 40,
+          "cacheWrite": 10,
+          "cacheWrite12h": 20
         },
         {
           "name": "272k_plus",
           "inputTokensAbove": 272000,
           "inputTokensAtMost": null,
-          "input": 16.0,
+          "input": 16,
           "cachedInput": 0.8,
-          "cacheWrite": 20.0,
-          "cacheWrite12h": 40.0,
-          "output": 60.0
+          "output": 60,
+          "cacheWrite": 20,
+          "cacheWrite12h": 40
         }
       ],
       "billingExpression": "len <= 272000 ? tier(\"0_272k\", p * 8 + cr * 0.4 + cc * 10 + cc12h * 20 + c * 40) : tier(\"272k_plus\", p * 16 + cr * 0.8 + cc * 20 + cc12h * 40 + c * 60)"
+    },
+    {
+      "model": "grok-4-1-fast-non-reasoning",
+      "input": 0.11,
+      "output": 0.275,
+      "cachedInput": 0.0275,
+      "discount": 0.55,
+      "billingMode": "ratio",
+      "tiers": []
     },
     {
       "model": "grok-4-1-fast-reasoning",
@@ -1078,6 +1314,33 @@
       "tiers": []
     },
     {
+      "model": "grok-4.7",
+      "input": 2,
+      "output": 6,
+      "cachedInput": 0.5,
+      "discount": 1,
+      "billingMode": "tiered_expr",
+      "tiers": [
+        {
+          "name": "under_200k",
+          "inputTokensAbove": null,
+          "inputTokensAtMost": 199999,
+          "input": 2,
+          "cachedInput": 0.5,
+          "output": 6
+        },
+        {
+          "name": "200k_plus",
+          "inputTokensAbove": 199999,
+          "inputTokensAtMost": null,
+          "input": 3,
+          "cachedInput": 0.5,
+          "output": 9
+        }
+      ],
+      "billingExpression": "len < 200000 ? tier(\"under_200k\", p * 2 + c * 6 + cr * 0.5) : tier(\"200k_plus\", p * 3 + c * 9 + cr * 0.5)"
+    },
+    {
       "model": "hy4",
       "input": 0.447761,
       "output": 1.343283,
@@ -1097,8 +1360,8 @@
     },
     {
       "model": "kimi-k2.6",
-      "input": 1.0,
-      "output": 4.0,
+      "input": 1,
+      "output": 4,
       "cachedInput": null,
       "discount": 1,
       "billingMode": "ratio",
@@ -1133,8 +1396,8 @@
     },
     {
       "model": "kimi-k3",
-      "input": 3.0,
-      "output": 15.0,
+      "input": 3,
+      "output": 15,
       "cachedInput": 0.3,
       "discount": 1,
       "billingMode": "ratio",
@@ -1142,8 +1405,8 @@
     },
     {
       "model": "kimi-k3.1-pro",
-      "input": 2.0,
-      "output": 10.0,
+      "input": 2,
+      "output": 10,
       "cachedInput": 0.2,
       "discount": 1,
       "billingMode": "tiered_expr",
@@ -1152,19 +1415,19 @@
           "name": "standard",
           "inputTokensAbove": null,
           "inputTokensAtMost": null,
-          "input": 2.0,
+          "input": 2,
           "cachedInput": 0.2,
-          "cacheWrite": 2.0,
-          "cacheWrite1h": 4.0,
-          "output": 10.0
+          "output": 10,
+          "cacheWrite": 2,
+          "cacheWrite1h": 4
         }
       ],
       "billingExpression": "tier(\"standard\", p * 2 + cr * 0.2 + cc * 2 + cc1h * 4 + c * 10)"
     },
     {
       "model": "kimi-k3.1-pro-highspeed",
-      "input": 4.0,
-      "output": 20.0,
+      "input": 4,
+      "output": 20,
       "cachedInput": 0.2,
       "discount": 1,
       "billingMode": "tiered_expr",
@@ -1173,11 +1436,11 @@
           "name": "standard",
           "inputTokensAbove": null,
           "inputTokensAtMost": null,
-          "input": 4.0,
+          "input": 4,
           "cachedInput": 0.2,
-          "cacheWrite": 4.0,
-          "cacheWrite1h": 8.0,
-          "output": 20.0
+          "output": 20,
+          "cacheWrite": 4,
+          "cacheWrite1h": 8
         }
       ],
       "billingExpression": "tier(\"standard\", p * 4 + cr * 0.2 + cc * 4 + cc1h * 8 + c * 20)"
@@ -1231,10 +1494,100 @@
           "inputTokensAbove": null,
           "inputTokensAtMost": null,
           "input": 1.6,
+          "cachedInput": null,
           "output": 6.4
         }
       ],
       "billingExpression": "tier(\"standard\", p * 1.6 + c * 6.4)"
+    },
+    {
+      "model": "qwen-plus",
+      "input": 0.4,
+      "output": 1.2,
+      "cachedInput": 0.08,
+      "discount": 1,
+      "billingMode": "tiered_expr",
+      "tiers": [
+        {
+          "name": "0_256k",
+          "inputTokensAbove": null,
+          "inputTokensAtMost": 256000,
+          "input": 0.4,
+          "cachedInput": 0.08,
+          "output": 1.2,
+          "enableThinking": false,
+          "cacheWrite": 0.5
+        },
+        {
+          "name": "256k_plus",
+          "inputTokensAbove": 256000,
+          "inputTokensAtMost": null,
+          "input": 1.2,
+          "cachedInput": 0.24,
+          "output": 3.6,
+          "enableThinking": false,
+          "cacheWrite": 1.5
+        },
+        {
+          "name": "thinking_0_256k",
+          "inputTokensAbove": null,
+          "inputTokensAtMost": 256000,
+          "input": 0.4,
+          "cachedInput": 0.08,
+          "output": 4,
+          "enableThinking": true,
+          "cacheWrite": 0.5
+        },
+        {
+          "name": "thinking_256k_plus",
+          "inputTokensAbove": 256000,
+          "inputTokensAtMost": null,
+          "input": 1.2,
+          "cachedInput": 0.24,
+          "output": 12,
+          "enableThinking": true,
+          "cacheWrite": 1.5
+        }
+      ],
+      "billingExpression": "param(\"enable_thinking\") == true ? (len <= 256000 ? tier(\"thinking_0_256k\", p * 0.4 + cr * 0.08 + cc * 0.5 + c * 4) : tier(\"thinking_256k_plus\", p * 1.2 + cr * 0.24 + cc * 1.5 + c * 12)) : (len <= 256000 ? tier(\"0_256k\", p * 0.4 + cr * 0.08 + cc * 0.5 + c * 1.2) : tier(\"256k_plus\", p * 1.2 + cr * 0.24 + cc * 1.5 + c * 3.6))"
+    },
+    {
+      "model": "qwen3-vl-plus",
+      "input": 0.14,
+      "output": 1.12,
+      "cachedInput": 0.028,
+      "discount": 0.7,
+      "billingMode": "tiered_expr",
+      "tiers": [
+        {
+          "name": "0_32k",
+          "inputTokensAbove": null,
+          "inputTokensAtMost": 32000,
+          "input": 0.14,
+          "cachedInput": 0.028,
+          "output": 1.12,
+          "cacheWrite": 0.175
+        },
+        {
+          "name": "32k_128k",
+          "inputTokensAbove": 32000,
+          "inputTokensAtMost": 128000,
+          "input": 0.21,
+          "cachedInput": 0.042,
+          "output": 1.68,
+          "cacheWrite": 0.2625
+        },
+        {
+          "name": "128k_plus",
+          "inputTokensAbove": 128000,
+          "inputTokensAtMost": null,
+          "input": 0.42,
+          "cachedInput": 0.084,
+          "output": 3.36,
+          "cacheWrite": 0.525
+        }
+      ],
+      "billingExpression": "len <= 32000 ? tier(\"0_32k\", p * 0.2 + cr * 0.04 + cc * 0.25 + c * 1.6) : len <= 128000 ? tier(\"32k_128k\", p * 0.3 + cr * 0.06 + cc * 0.375 + c * 2.4) : tier(\"128k_plus\", p * 0.6 + cr * 0.12 + cc * 0.75 + c * 4.8)"
     },
     {
       "model": "qwen3.5-flash",
@@ -1286,8 +1639,8 @@
           "inputTokensAtMost": 256000,
           "input": 0.4,
           "cachedInput": 0.04,
-          "cacheWrite": 0.5,
-          "output": 1.6
+          "output": 1.6,
+          "cacheWrite": 0.5
         },
         {
           "name": "256k_plus",
@@ -1295,8 +1648,8 @@
           "inputTokensAtMost": null,
           "input": 1.2,
           "cachedInput": 0.12,
-          "cacheWrite": 1.5,
-          "output": 4.8
+          "output": 4.8,
+          "cacheWrite": 1.5
         }
       ],
       "billingExpression": "len <= 256000 ? tier(\"0_256k\", p * 0.4 + cr * 0.04 + cc * 0.5 + c * 1.6) : tier(\"256k_plus\", p * 1.2 + cr * 0.12 + cc * 1.5 + c * 4.8)"
@@ -1315,16 +1668,16 @@
           "inputTokensAtMost": null,
           "input": 0.15,
           "cachedInput": 0.016,
-          "cacheWrite": 0.2,
-          "output": 0.47
+          "output": 0.47,
+          "cacheWrite": 0.2
         }
       ],
       "billingExpression": "tier(\"standard\", p * 0.15 + cr * 0.016 + cc * 0.2 + c * 0.47)"
     },
     {
       "model": "qwen3.8-max",
-      "input": 2.0,
-      "output": 6.0,
+      "input": 2,
+      "output": 6,
       "cachedInput": 0.25,
       "discount": 1,
       "billingMode": "tiered_expr",
@@ -1333,10 +1686,10 @@
           "name": "standard",
           "inputTokensAbove": null,
           "inputTokensAtMost": null,
-          "input": 2.0,
+          "input": 2,
           "cachedInput": 0.25,
-          "cacheWrite": 2.5,
-          "output": 6.0
+          "output": 6,
+          "cacheWrite": 2.5
         }
       ],
       "billingExpression": "tier(\"standard\", p * 2 + cr * 0.25 + cc * 2.5 + c * 6)"

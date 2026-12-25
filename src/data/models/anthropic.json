@@ -5,6 +5,66 @@
   "website": "https://anthropic.com",
   "models": [
     {
+      "id": "claude-opus-5-6",
+      "name": "Claude Opus 5.6",
+      "status": "active",
+      "contextWindow": 1000000,
+      "releaseDate": "2026-12-21",
+      "description": "Anthropic's flagship Claude 5.6 release delivering major leaps in coding, spatial vision, interactive 3D builds, and long-horizon agentic workflows with always-on adaptive thinking and a 1M context window.",
+      "pricing": {
+        "input": 4.0,
+        "output": 20.0,
+        "note": "Flat pricing vs Opus 5.5; prompt caching $5.00/1M 5m write, $8.00/1M 1h write, $0.20/1M read; Batch API 50% off"
+      },
+      "capabilities": [
+        "text",
+        "vision",
+        "code",
+        "reasoning",
+        "extended-thinking",
+        "tool-use",
+        "function-calling",
+        "json-mode"
+      ],
+      "changelog": [
+        {
+          "date": "2026-12-21",
+          "type": "release",
+          "description": "Claude Opus 5.6 (claude-opus-5-6) released with a 1M context window, 128K max output, always-on adaptive thinking (default medium effort), upgraded spatial/3D build capabilities, and unchanged $4/$20 pricing"
+        }
+      ]
+    },
+    {
+      "id": "claude-sonnet-5-6",
+      "name": "Claude Sonnet 5.6",
+      "status": "active",
+      "contextWindow": 1000000,
+      "releaseDate": "2026-12-21",
+      "description": "Balanced Claude 5.6 workhorse combining strong coding, business automation, and vision upgrades with always-on adaptive thinking, 1M context, and 128K max output at $2/$10 per million tokens.",
+      "pricing": {
+        "input": 2.0,
+        "output": 10.0,
+        "note": "Flat pricing vs Sonnet 5.5; prompt caching $2.50/1M 5m write, $4.00/1M 1h write, $0.10/1M read; Batch API 50% off"
+      },
+      "capabilities": [
+        "text",
+        "vision",
+        "code",
+        "reasoning",
+        "extended-thinking",
+        "tool-use",
+        "function-calling",
+        "json-mode"
+      ],
+      "changelog": [
+        {
+          "date": "2026-12-21",
+          "type": "release",
+          "description": "Claude Sonnet 5.6 (claude-sonnet-5-6) released alongside Opus 5.6 with a 1M context window, 128K max output, always-on adaptive thinking, and stronger agentic coding at unchanged $2/$10 pricing"
+        }
+      ]
+    },
+    {
       "id": "claude-fable-5-2",
       "name": "Claude Fable 5.2",
       "status": "active",

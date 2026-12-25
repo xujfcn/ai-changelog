@@ -142,7 +142,7 @@ export function ModelPageContent({
 
         <div className="mb-8 rounded-lg border border-border/50 bg-card p-6 text-center">
           <h3 className="text-lg font-semibold mb-2">{access.catalogue}</h3>
-          <p className="text-sm text-muted-foreground mb-4">{api ? `${access.prices}: $${api.input} / $${api.output}` : access.unavailable}</p>
+          <p className="text-sm text-muted-foreground mb-4">{api ? `${access.prices}: $${api.input} / $${api.output}${api.billingMode === "time_tiered" && api.tiers[0]?.name ? ` (${api.tiers[0].name})` : ""}` : access.unavailable}</p>
           <p className="text-xs text-muted-foreground mb-4">{access.checked}: {apiSnapshot.observedAt}. {access.note}</p>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <a

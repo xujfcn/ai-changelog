@@ -112,7 +112,9 @@ export function formatContextWindow(tokens: number): string {
 export function formatPrice(price: number | null | undefined): string {
   if (price === null || price === undefined) return "N/A";
   if (price === 0) return "Free";
-  return `$${price.toFixed(2)}`;
+  const rounded3 = Math.round(price * 1000) / 1000;
+  const decimals = Math.abs(rounded3 * 100 - Math.round(rounded3 * 100)) > 1e-6 ? 3 : 2;
+  return `$${rounded3.toFixed(decimals)}`;
 }
 
 export function formatPriceUnit(pricing: ModelPricing): string {

@@ -1,5 +1,5 @@
 import type { Model, Provider } from "@/lib/data";
-import { apiModel } from "@/lib/crazyrouter";
+import { apiModel, CRAZYROUTER_ID_ALIAS } from "@/lib/crazyrouter";
 import type { Locale } from "@/lib/i18n";
 
 export type PositioningTier = "flagship" | "mainstream" | "value";
@@ -24,6 +24,7 @@ export interface PositionedModel {
   crazyrouterInput: number | null;
   crazyrouterOutput: number | null;
   crazyrouterModelId: string | null;
+  crazyrouterPriceTier: string | null;
 }
 
 export const POSITIONING_TIERS: PositioningTier[] = [
@@ -43,6 +44,7 @@ export const CAPABILITY_FILTERS: CapabilityFilter[] = [
 const EXPLICIT_TIER: Record<string, PositioningTier> = {
   // OpenAI
   "gpt-6.3-astra": "flagship",
+  "gpt-6.2-cyber": "flagship",
   "gpt-6.2-astra": "flagship",
   "gpt-6-astra": "flagship",
   "gpt-5.6-sol": "flagship",
@@ -56,6 +58,7 @@ const EXPLICIT_TIER: Record<string, PositioningTier> = {
   "gpt-6.2-sol": "mainstream",
   "gpt-6.1-sol": "mainstream",
   "gpt-6-sol": "mainstream",
+  "gpt-live-1.2": "mainstream",
   "gpt-5.6-terra": "mainstream",
   "gpt-5.2": "mainstream",
   "gpt-5.1": "mainstream",
@@ -76,6 +79,7 @@ const EXPLICIT_TIER: Record<string, PositioningTier> = {
   "o3-mini": "value",
   "o1-mini": "value",
   // Anthropic
+  "claude-opus-5-6": "flagship",
   "claude-fable-5-2": "flagship",
   "claude-fable-5-1": "flagship",
   "claude-fable-5": "flagship",
@@ -88,6 +92,7 @@ const EXPLICIT_TIER: Record<string, PositioningTier> = {
   "claude-opus-4-6": "flagship",
   "claude-opus-4-5": "flagship",
   "claude-opus-4": "flagship",
+  "claude-sonnet-5-6": "mainstream",
   "claude-sonnet-5-5": "mainstream",
   "claude-sonnet-5": "mainstream",
   "claude-sonnet-4-6": "mainstream",
@@ -111,6 +116,7 @@ const EXPLICIT_TIER: Record<string, PositioningTier> = {
   "gemini-3-6-flash": "mainstream",
   "gemini-3-5-flash": "mainstream",
   "gemini-2-5-flash": "mainstream",
+  "gemini-helium": "value",
   "gemini-4-hydrogen": "value",
   "gemini-3-5-flash-lite": "value",
   "gemini-3-1-flash-lite": "value",
@@ -131,30 +137,21 @@ const EXPLICIT_TIER: Record<string, PositioningTier> = {
   "llama-4-scout": "mainstream",
   "llama-3-3": "mainstream",
   "llama-3-1": "mainstream",
+  "muse-glimmer-1-5": "value",
   "muse-ember-1-1": "value",
   // Mistral
   "mistral-large-4": "flagship",
   "mistral-large-2": "flagship",
+  "mistral-5-flash": "mainstream",
   "mistral-medium-3-5": "mainstream",
   "mistral-medium": "mainstream",
   "mistral-ocr-4": "mainstream",
   "codestral": "mainstream",
+  "mistral-5-nano": "value",
   "mistral-small-4": "value",
   "mistral-small": "value",
   "leanstral": "value",
   "voxtral-tts": "value",
-};
-
-const CRAZYROUTER_ID_ALIAS: Record<string, string> = {
-  "deepseek-v4-pro-preview": "deepseek-v4-pro",
-  "deepseek-v4-1-flash": "deepseek-v4.1-flash",
-  "gemini-3-8-flash": "gemini-3.8-flash",
-  "gemini-3-7-flash": "gemini-3.7-flash",
-  "gemini-3-5-flash-lite": "gemini-3.5-flash-lite",
-  "gemini-3-1-pro": "gemini-3.1-pro",
-  "gemini-3-1-flash-lite": "gemini-3.1-flash-lite",
-  "gemini-2-5-pro": "gemini-2.5-pro",
-  "gemini-2-5-flash": "gemini-2.5-flash",
 };
 
 export function inferTier(model: Model): PositioningTier {
@@ -233,6 +230,10 @@ export function buildPositionedModels(providers: Provider[]): PositionedModel[] 
         crazyrouterInput: live ? live.input : null,
         crazyrouterOutput: live ? live.output : null,
         crazyrouterModelId: live ? live.model : null,
+        crazyrouterPriceTier:
+          live && live.billingMode === "time_tiered"
+            ? live.tiers[0]?.name ?? "peak"
+            : null,
       });
     }
   }

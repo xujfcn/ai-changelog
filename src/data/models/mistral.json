@@ -5,6 +5,64 @@
   "website": "https://mistral.ai",
   "models": [
     {
+      "id": "mistral-5-flash",
+      "name": "Mistral 5 Flash",
+      "status": "preview",
+      "contextWindow": 1048576,
+      "releaseDate": "2026-12-17",
+      "description": "Open-weight Mixture-of-Experts preview model (422B total / 24B active parameters) co-pretrained with NVIDIA via the Nemotron Coalition, built for agentic coding, reasoning, and 1M-token context with 256K max output.",
+      "pricing": {
+        "input": 0.21,
+        "output": 0.6,
+        "note": "Public preview API rate ($0.025/1M cached input); open weights also available"
+      },
+      "capabilities": [
+        "text",
+        "vision",
+        "code",
+        "reasoning",
+        "function-calling",
+        "json-mode",
+        "tool-use"
+      ],
+      "changelog": [
+        {
+          "date": "2026-12-17",
+          "type": "release",
+          "description": "Mistral 5 Flash (mistral-5-flash) launched in public preview with NVIDIA as a 422B/24B-active open-weight MoE model featuring 1M context, 256K max output, native vision, and $0.21/$0.60 per 1M token pricing"
+        }
+      ]
+    },
+    {
+      "id": "mistral-5-nano",
+      "name": "Mistral 5 Nano",
+      "status": "preview",
+      "contextWindow": 1048576,
+      "releaseDate": "2026-12-17",
+      "description": "Compact open-weight Mixture-of-Experts preview model (95B total / 6.7B active parameters) co-pretrained with NVIDIA for high-volume, latency-sensitive workloads and efficient single-GPU or cloud deployment with a 1M context window.",
+      "pricing": {
+        "input": 0.105,
+        "output": 0.3,
+        "note": "Public preview API rate ($0.0125/1M cached input); open weights also available"
+      },
+      "capabilities": [
+        "text",
+        "vision",
+        "code",
+        "reasoning",
+        "function-calling",
+        "json-mode",
+        "tool-use"
+      ],
+      "changelog": [
+        {
+          "date": "2026-12-17",
+          "type": "release",
+          "description": "Mistral 5 Nano launched alongside Mistral 5 Flash as a 95B/6.7B-active open-weight MoE model with 1M context, 256K max output, and $0.105/$0.30 per 1M token pricing"
+        }
+      ]
+    },
+    {
       "id": "mistral-large-4",
       "name": "Mistral Large 4",
       "status": "active",
