@@ -5,6 +5,7 @@ import deepseekData from "@/data/models/deepseek.json";
 import metaData from "@/data/models/meta.json";
 import mistralData from "@/data/models/mistral.json";
 import { defaultLocale, getDictionary, Locale } from "@/lib/i18n";
+import { formatExactContextWindow } from "@/lib/geo-utils";
 
 export interface ChangelogEntry {
   date: string;
@@ -103,10 +104,7 @@ export function getRecentChangelog(limit: number = 20): FlatChangelogEntry[] {
 }
 
 export function formatContextWindow(tokens: number): string {
-  if (tokens >= 1000000) {
-    return `${(tokens / 1000000).toFixed(tokens % 1000000 === 0 ? 0 : 1)}M`;
-  }
-  return `${(tokens / 1000).toFixed(0)}K`;
+  return formatExactContextWindow(tokens);
 }
 
 export function formatPrice(price: number | null | undefined): string {
@@ -123,10 +121,13 @@ export function formatPriceUnit(pricing: ModelPricing): string {
 
 export function formatDate(dateStr: string, locale: Locale = defaultLocale): string {
   const localeCode = ({ en: "en-US", zh: "zh-CN", ja: "ja-JP", ru: "ru-RU", ko: "ko-KR", pt: "pt-BR" })[locale];
-  return new Date(dateStr).toLocaleDateString(localeCode, {
+  const isDateOnly = /^\d{4}-\d{2}-\d{2}$/.test(dateStr.trim());
+  const date = isDateOnly ? new Date(`${dateStr.trim()}T00:00:00Z`) : new Date(dateStr);
+  return date.toLocaleDateString(localeCode, {
     year: "numeric",
     month: "short",
     day: "numeric",
+    ...(isDateOnly ? { timeZone: "UTC" } : {}),
   });
 }
 

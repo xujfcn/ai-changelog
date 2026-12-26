@@ -8,6 +8,7 @@ import { ProviderLogo } from "@/components/provider-logo";
 import { LocalizedShell } from "@/components/localized-shell";
 import { defaultLocale, getDictionary, getLocalizedPath, Locale } from "@/lib/i18n";
 import { localizeFlatChangelogEntries } from "@/lib/localized-content";
+import { safeJsonLd } from "@/lib/geo-utils";
 
 export function FAQSchema({ locale = defaultLocale }: { locale?: Locale }) {
   const t = getDictionary(locale).home.faq;
@@ -53,7 +54,7 @@ export function FAQSchema({ locale = defaultLocale }: { locale?: Locale }) {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(faq) }}
+      dangerouslySetInnerHTML={{ __html: safeJsonLd(faq) }}
     />
   );
 }

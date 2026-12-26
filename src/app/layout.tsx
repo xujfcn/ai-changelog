@@ -1,4 +1,5 @@
 import SiteAnalytics from "@/components/SiteAnalytics";
+import { buildSiteEntityGraphJsonLd, safeJsonLd } from "@/lib/geo-facts";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import Script from "next/script";
@@ -65,6 +66,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={inter.className}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: safeJsonLd(buildSiteEntityGraphJsonLd()) }}
+        />
         <Script
           src="https://cloud.umami.is/script.js"
           data-website-id="85911674-04ec-4b92-9716-ab1dc311c39e"

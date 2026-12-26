@@ -7,6 +7,7 @@ import { Check, ChevronDown, Globe } from "lucide-react";
 import { getAllProviders } from "@/lib/data";
 import { ProviderLogo } from "@/components/provider-logo";
 import { SiteLogo } from "@/components/site-logo";
+import { COMPARE_NAV_LABEL } from "@/lib/compare-pages";
 import {
   defaultLocale,
   getDictionary,
@@ -76,19 +77,25 @@ export function Header({ locale = defaultLocale }: { locale?: Locale }) {
           </span>
         </Link>
 
-        <nav className="hidden lg:flex items-center space-x-4 text-sm font-medium">
+        <nav className="hidden lg:flex items-center space-x-3.5 text-sm font-medium whitespace-nowrap">
           {providers.map((p) => (
             <Link
               key={p.provider}
               href={getLocalizedPath(locale, `/${p.provider}`)}
-              className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground text-foreground/70"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap transition-colors hover:text-foreground text-foreground/70"
             >
               <ProviderLogo provider={p.provider} size={14} /> {p.displayName}
             </Link>
           ))}
           <Link
+            href={getLocalizedPath(locale, "/compare")}
+            className="whitespace-nowrap transition-colors hover:text-foreground text-foreground/70"
+          >
+            {COMPARE_NAV_LABEL[locale]}
+          </Link>
+          <Link
             href={getLocalizedPath(locale, "/changelog")}
-            className="transition-colors hover:text-foreground text-foreground/70"
+            className="whitespace-nowrap transition-colors hover:text-foreground text-foreground/70"
           >
             {t.changelog}
           </Link>
@@ -180,6 +187,13 @@ export function Header({ locale = defaultLocale }: { locale?: Locale }) {
                 <ProviderLogo provider={p.provider} size={15} /> {p.displayName}
               </Link>
             ))}
+            <Link
+              href={getLocalizedPath(locale, "/compare")}
+              className="text-sm text-foreground/75 hover:text-foreground"
+              onClick={() => setMobileOpen(false)}
+            >
+              {COMPARE_NAV_LABEL[locale]}
+            </Link>
             <Link
               href={getLocalizedPath(locale, "/changelog")}
               className="text-sm text-foreground/75 hover:text-foreground"

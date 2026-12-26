@@ -13,6 +13,9 @@ import { defaultLocale, getDictionary, getLocalizedPath, Locale } from "@/lib/i1
 import { localizeCapability, localizeModelForDisplay } from "@/lib/localized-content";
 import { apiModel, apiSnapshot, apiText, crazyrouterLink, crazyrouterToolLink } from "@/lib/crazyrouter";
 import { ProviderLogo } from "@/components/provider-logo";
+import { UnifiedApiFactStrip } from "@/components/unified-api-fact-strip";
+import { COMPARE_UI_TEXT, getCompareResolved, getComparesForModel } from "@/lib/compare-pages";
+import { formatPricingUnitText, safeJsonLd } from "@/lib/geo-utils";
 
 export function ModelPageContent({
   providerSlug,
@@ -30,9 +33,12 @@ export function ModelPageContent({
   const model = localizeModelForDisplay(result.model, provider.displayName, locale);
   const status = getStatusBadge(model.status, locale);
   const priceUnit = formatPriceUnit(model.pricing);
+  const priceUnitText = formatPricingUnitText(model.pricing.unit);
   const t = getDictionary(locale);
   const api = model.status !== "deprecated" ? apiModel(model.id) : undefined;
   const access = apiText[locale];
+  const relatedCompares = getComparesForModel(provider.provider, model.id);
+  const compareUi = COMPARE_UI_TEXT[locale];
 
   const structuredData = {
     "@context": "https://schema.org",
@@ -46,7 +52,7 @@ export function ModelPageContent({
       priceCurrency: "USD",
       description:
         model.pricing.note ||
-        `Per ${priceUnit} input tokens. Output: ${formatPrice(model.pricing.output)}/${priceUnit} tokens.`,
+        `Per ${priceUnitText} input. Output: ${formatPrice(model.pricing.output)}/${priceUnitText}.`,
     } } : {}),
     author: {
       "@type": "Organization",
@@ -60,7 +66,7 @@ export function ModelPageContent({
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(structuredData) }}
       />
       <div className="container mx-auto max-w-6xl px-4 py-8">
         <nav className="mb-6 text-sm text-muted-foreground">
@@ -167,6 +173,42 @@ export function ModelPageContent({
           </div>
           {api && <pre className="mt-6 overflow-x-auto rounded-lg border border-border bg-muted/60 p-4 text-left text-xs text-foreground"><code>{`curl https://api.crazyrouter.com/v1/chat/completions \\\n  -H "Authorization: Bearer $CRAZYROUTER_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '{"model":"${api.model}","messages":[{"role":"user","content":"Hello"}],"max_tokens":64}'`}</code></pre>}
         </div>
+
+        {model.status !== "deprecated" && (
+          <UnifiedApiFactStrip
+            locale={locale}
+            campaign="model_detail"
+            placement={model.id}
+            modelId={api?.model || model.id}
+            providerSlug={provider.provider}
+          />
+        )}
+
+        {relatedCompares.length > 0 && (
+          <section className="mb-8 rounded-xl border border-border bg-card p-5 shadow-sm">
+            <h2 className="text-lg font-bold mb-3">{compareUi.relatedHeading}</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {relatedCompares.map((spec) => {
+                const resolved = getCompareResolved(spec.slug);
+                if (!resolved) return null;
+                return (
+                  <Link
+                    key={spec.slug}
+                    href={getLocalizedPath(locale, `/compare/${spec.slug}`)}
+                    className="rounded-lg border border-border bg-background p-3.5 text-sm transition-colors hover:border-foreground/30 hover:bg-accent/30"
+                  >
+                    <div className="font-semibold text-foreground">
+                      {resolved.left.model.name} vs {resolved.right.model.name} →
+                    </div>
+                    <p className="mt-1 text-xs text-muted-foreground line-clamp-2">
+                      {spec.locales[locale].summary}
+                    </p>
+                  </Link>
+                );
+              })}
+            </div>
+          </section>
+        )}
 
         <section>
           <h2 className="text-xl font-bold mb-4">{t.model.versionHistory}</h2>

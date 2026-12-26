@@ -4,6 +4,7 @@ import { ProviderLogo } from "@/components/provider-logo";
 import { SiteLogo } from "@/components/site-logo";
 import { defaultLocale, getDictionary, getLocalizedPath, Locale } from "@/lib/i18n";
 import { apiText, crazyrouterLink } from "@/lib/crazyrouter";
+import { COMPARE_NAV_LABEL } from "@/lib/compare-pages";
 
 export function Footer({ locale = defaultLocale }: { locale?: Locale }) {
   const providers = getAllProviders();
@@ -52,6 +53,11 @@ export function Footer({ locale = defaultLocale }: { locale?: Locale }) {
             <h3 className="font-semibold text-sm mb-3">{t.common.resources}</h3>
             <ul className="space-y-2">
               <li>
+                <Link href={getLocalizedPath(locale, "/compare")} className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                  {COMPARE_NAV_LABEL[locale]}
+                </Link>
+              </li>
+              <li>
                 <Link href={getLocalizedPath(locale, "/api-models")} className="text-sm text-muted-foreground hover:text-foreground">{apiText[locale].title}</Link>
               </li>
               <li>
@@ -76,6 +82,14 @@ export function Footer({ locale = defaultLocale }: { locale?: Locale }) {
                   className="text-sm text-muted-foreground hover:text-foreground transition-colors"
                 >
                   {t.common.sitemap}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/llms.txt"
+                  className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  llms.txt
                 </Link>
               </li>
             </ul>
